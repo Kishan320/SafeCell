@@ -1,35 +1,35 @@
 <template>
   <div class="max-w-md mx-auto px-4 py-16">
-    <div class="bg-white rounded-3xl p-8 sm:p-10 border border-stone-200 shadow-xl space-y-6">
+    <div class="bg-card rounded-xl p-8 sm:p-10 border border-border shadow-sm space-y-6">
       
       <div class="text-center">
-        <h1 class="font-serif text-2xl font-bold text-stone-900">
+        <h1 class="text-2xl font-bold text-foreground">
           Reset Password
         </h1>
-        <p class="text-xs text-stone-500 mt-1">Enter your registered email address to receive reset instructions.</p>
+        <p class="text-xs text-muted-foreground mt-1">Enter your registered email address to receive reset instructions.</p>
       </div>
 
-      <div v-if="successMsg" class="bg-emerald-50 border border-emerald-200 text-emerald-800 p-4 rounded-xl text-xs space-y-2">
+      <div v-if="successMsg" class="bg-positive-bg border border-positive/20 text-positive p-4 rounded-lg text-xs space-y-2">
         <p class="font-bold">Instructions Sent!</p>
         <p>{{ successMsg }}</p>
-        <div v-if="resetToken" class="pt-2 border-t border-emerald-200">
+        <div v-if="resetToken" class="pt-2 border-t border-positive/20">
           <p class="font-bold">Reset Form:</p>
           <div class="space-y-2 mt-2">
             <input
               v-model="newPassword"
               type="password"
               placeholder="New password (min 6 chars)"
-              class="w-full p-2 bg-white rounded border border-emerald-300 text-xs text-stone-900"
+              class="w-full p-2 bg-card rounded-lg border border-border text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
             />
             <input
               v-model="newPasswordConfirmation"
               type="password"
               placeholder="Confirm new password"
-              class="w-full p-2 bg-white rounded border border-emerald-300 text-xs text-stone-900"
+              class="w-full p-2 bg-card rounded-lg border border-border text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
             />
             <button
               @click="handleResetPassword"
-              class="w-full py-2 bg-emerald-700 text-white rounded font-bold text-xs hover:bg-emerald-800"
+              class="w-full py-2 bg-positive text-white rounded-lg font-bold text-xs hover:opacity-90"
             >
               Update Password Now
             </button>
@@ -39,28 +39,28 @@
 
       <form v-else @submit.prevent="handleForgotPassword" class="space-y-4 text-xs">
         <div>
-          <label class="block font-bold text-stone-700 mb-1">Email Address</label>
+          <label class="block font-bold text-foreground mb-1">Email Address</label>
           <input
             v-model="email"
             type="email"
             required
             placeholder="your.email@example.com"
-            class="w-full p-3 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none focus:border-stone-900 text-sm"
+            class="w-full p-3 bg-card border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
           />
         </div>
 
         <button
           type="submit"
           :disabled="loading"
-          class="w-full py-3.5 rounded-full bg-stone-900 text-white font-bold text-sm hover:bg-black transition shadow-lg disabled:bg-stone-400"
+          class="w-full py-3.5 rounded-lg bg-primary text-primary-foreground font-bold text-sm hover:bg-primary/90 transition shadow-sm disabled:opacity-50"
         >
           {{ loading ? 'Generating Instructions...' : 'Send Reset Link' }}
         </button>
       </form>
 
-      <div class="pt-4 border-t border-stone-100 text-center text-xs text-stone-600">
+      <div class="pt-4 border-t border-border text-center text-xs text-muted-foreground">
         Remember your password?
-        <router-link to="/login" class="font-bold text-stone-900 underline ml-1">
+        <router-link to="/login" class="font-bold text-primary underline ml-1">
           Back to Login
         </router-link>
       </div>

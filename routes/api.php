@@ -100,6 +100,7 @@ Route::prefix('v1')->group(function () {
 
         // Orders
         Route::get('/orders', [OrderController::class, 'index']);
+        Route::get('/orders/number/{orderNumber}', [OrderController::class, 'showByNumber']);
         Route::get('/orders/{id}', [OrderController::class, 'show']);
         Route::post('/orders/{id}/cancel', [OrderController::class, 'cancel']);
 

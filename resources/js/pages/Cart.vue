@@ -1,26 +1,26 @@
 <template>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="mb-8">
-      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-stone-900">
+      <h1 class="text-2xl sm:text-3xl font-bold text-foreground">
         Your Shopping Bag
       </h1>
-      <p class="text-xs sm:text-sm text-stone-500 mt-1">
+      <p class="text-xs sm:text-sm text-muted-foreground mt-1">
         Review your cellular skincare rituals before proceeding to secure checkout.
       </p>
     </div>
 
     <!-- Empty State -->
-    <div v-if="cartStore.items.length === 0" class="text-center py-20 bg-white rounded-3xl border border-stone-200 p-8 shadow-xs">
-      <div class="w-20 h-20 rounded-full bg-stone-100 flex items-center justify-center mx-auto text-stone-400 text-3xl mb-4">
+    <div v-if="cartStore.items.length === 0" class="text-center py-20 bg-card rounded-xl border border-border p-8 shadow-xs">
+      <div class="w-20 h-20 rounded-full bg-muted flex items-center justify-center mx-auto text-muted-foreground text-3xl mb-4">
         🛍
       </div>
-      <h2 class="font-serif text-xl font-bold text-stone-900">Your bag is currently empty</h2>
-      <p class="text-xs text-stone-500 mt-2 max-w-sm mx-auto">
+      <h2 class="text-xl font-bold text-foreground">Your bag is currently empty</h2>
+      <p class="text-xs text-muted-foreground mt-2 max-w-sm mx-auto">
         Discover our high-potency serums, barrier creams, and invisible SPF 50+ formulations.
       </p>
       <router-link
         to="/shop"
-        class="mt-6 inline-block px-8 py-3.5 rounded-full bg-stone-900 text-white font-semibold text-xs uppercase tracking-wider hover:bg-black transition shadow-md"
+        class="mt-6 inline-block px-8 py-3.5 rounded-lg bg-primary text-primary-foreground font-semibold text-xs uppercase tracking-wider hover:bg-primary/90 transition shadow-md"
       >
         Explore SafeCell Skincare →
       </router-link>
@@ -28,31 +28,31 @@
 
     <!-- Active Cart Layout -->
     <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      
+
       <!-- Items List (8 cols) -->
       <div class="lg:col-span-8 space-y-6">
-        
+
         <!-- Free Shipping Bar -->
-        <div class="bg-[#F2EAE0] p-4 rounded-2xl border border-stone-200">
-          <div class="flex justify-between items-center text-xs font-semibold text-stone-800 mb-1.5">
-            <span v-if="cartStore.freeShippingRemaining <= 0" class="text-emerald-700 font-bold">
+        <div class="bg-muted p-4 rounded-xl border border-border">
+          <div class="flex justify-between items-center text-xs font-semibold text-foreground mb-1.5">
+            <span v-if="cartStore.freeShippingRemaining <= 0" class="text-positive font-bold">
               🎉 You unlocked Free Express Shipping!
             </span>
             <span v-else>
-              Add <span class="font-bold text-stone-900">₹{{ cartStore.freeShippingRemaining.toFixed(2) }}</span> more for Free Delivery
+              Add <span class="font-bold text-foreground">₹{{ cartStore.freeShippingRemaining.toFixed(2) }}</span> more for Free Delivery
             </span>
             <span>Target: ₹{{ cartStore.freeShippingMin }}</span>
           </div>
-          <div class="w-full bg-stone-300 h-2 rounded-full overflow-hidden">
+          <div class="w-full bg-border h-2 rounded-full overflow-hidden">
             <div
-              class="bg-[#A7B5A0] h-full rounded-full transition-all duration-500"
+              class="bg-primary h-full rounded-full transition-all duration-500"
               :style="{ width: Math.min(100, (cartStore.subtotal / cartStore.freeShippingMin) * 100) + '%' }"
             ></div>
           </div>
         </div>
 
         <!-- Table of Items -->
-        <div class="bg-white rounded-3xl p-6 border border-stone-200 shadow-xs divide-y divide-stone-100">
+        <div class="bg-card rounded-xl p-6 border border-border shadow-xs divide-y divide-border">
           <div
             v-for="item in cartStore.items"
             :key="item.id"
@@ -60,17 +60,17 @@
           >
             <!-- Thumbnail & Title -->
             <div class="flex items-center space-x-4 w-full sm:w-auto">
-              <div class="w-20 h-20 rounded-2xl bg-[#FAF7F2] p-2 flex items-center justify-center border border-stone-100 flex-shrink-0">
+              <div class="w-20 h-20 rounded-lg bg-muted p-2 flex items-center justify-center border border-border flex-shrink-0">
                 <img :src="item.image" :alt="item.name" class="max-h-full max-w-full object-contain" />
               </div>
               <div class="min-w-0">
-                <router-link :to="`/product/${item.slug}`" class="block font-serif text-sm sm:text-base font-semibold text-stone-900 hover:underline truncate">
+                <router-link :to="`/product/${item.slug}`" class="block text-sm sm:text-base font-semibold text-foreground hover:underline truncate">
                   {{ item.name }}
                 </router-link>
-                <p class="text-xs text-stone-400 mt-0.5">
+                <p class="text-xs text-muted-foreground mt-0.5">
                   Size: {{ item.variant_name || item.unit || 'Standard' }}
                 </p>
-                <p class="text-xs font-bold text-stone-900 mt-1">
+                <p class="text-xs font-bold text-foreground mt-1">
                   {{ item.formatted_price }} each
                 </p>
               </div>
@@ -79,31 +79,31 @@
             <!-- Quantity & Subtotal Controls -->
             <div class="flex items-center justify-between sm:justify-end space-x-6 w-full sm:w-auto">
               <!-- Qty Stepper -->
-              <div class="flex items-center border border-stone-200 rounded-lg overflow-hidden bg-stone-50">
+              <div class="flex items-center border border-border rounded-lg overflow-hidden bg-muted">
                 <button
                   @click="cartStore.updateQuantity(item.id, item.quantity - 1)"
-                  class="px-3 py-1 text-xs text-stone-600 hover:bg-stone-200 transition"
+                  class="px-3 py-1 text-xs text-muted-foreground hover:bg-card transition"
                 >
                   -
                 </button>
-                <span class="px-3 text-xs font-bold text-stone-900">{{ item.quantity }}</span>
+                <span class="px-3 text-xs font-bold text-foreground">{{ item.quantity }}</span>
                 <button
                   @click="cartStore.updateQuantity(item.id, item.quantity + 1)"
-                  class="px-3 py-1 text-xs text-stone-600 hover:bg-stone-200 transition"
+                  class="px-3 py-1 text-xs text-muted-foreground hover:bg-card transition"
                 >
                   +
                 </button>
               </div>
 
               <!-- Subtotal -->
-              <span class="text-sm font-bold text-stone-900 min-w-[70px] text-right">
+              <span class="text-sm font-bold text-foreground min-w-[70px] text-right">
                 {{ item.formatted_subtotal }}
               </span>
 
               <!-- Remove button -->
               <button
                 @click="cartStore.removeItem(item.id)"
-                class="text-stone-400 hover:text-rose-500 transition text-sm p-1"
+                class="text-muted-foreground hover:text-danger transition text-sm p-1"
                 title="Remove Item"
               >
                 ✕
@@ -114,12 +114,12 @@
 
         <!-- Bag Options -->
         <div class="flex justify-between items-center text-xs">
-          <router-link to="/shop" class="text-stone-600 hover:text-stone-900 font-semibold underline">
+          <router-link to="/shop" class="text-muted-foreground hover:text-foreground font-semibold underline">
             ← Continue Shopping
           </router-link>
           <button
             @click="cartStore.clearCart"
-            class="text-rose-600 hover:text-rose-800 font-semibold underline"
+            class="text-danger hover:text-danger/80 font-semibold underline"
           >
             Clear Entire Bag
           </button>
@@ -127,56 +127,56 @@
       </div>
 
       <!-- Order Summary Card (4 cols) -->
-      <div class="lg:col-span-4 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200 shadow-sm space-y-6">
-        <h3 class="font-serif text-lg font-bold text-stone-900 border-b border-stone-100 pb-3">
+      <div class="lg:col-span-4 bg-card p-6 sm:p-8 rounded-xl border border-border shadow-sm space-y-6">
+        <h3 class="text-lg font-bold text-foreground border-b border-border pb-3">
           Order Summary
         </h3>
 
         <!-- Coupon Code Form -->
         <div class="space-y-2">
-          <label class="text-xs font-bold text-stone-700 uppercase tracking-wider">Promo Code</label>
+          <label class="text-xs font-bold text-foreground uppercase tracking-wider">Promo Code</label>
           <div class="flex space-x-2">
             <input
               v-model="couponCode"
               placeholder="e.g. SAFECELL10"
-              class="flex-1 text-xs uppercase px-3 py-2 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none focus:border-stone-900"
+              class="flex-1 text-xs uppercase px-3 py-2 bg-card border border-border rounded-lg outline-none text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
             />
             <button
               @click="applyCoupon"
               :disabled="validatingCoupon || !couponCode"
-              class="px-4 py-2 bg-stone-900 text-white rounded-xl text-xs font-semibold hover:bg-black transition disabled:opacity-50"
+              class="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-xs font-semibold hover:bg-primary/90 transition disabled:opacity-50"
             >
               {{ validatingCoupon ? '...' : 'Apply' }}
             </button>
           </div>
-          <p v-if="couponMessage" class="text-xs" :class="appliedDiscount > 0 ? 'text-emerald-600' : 'text-rose-500'">
+          <p v-if="couponMessage" class="text-xs" :class="appliedDiscount > 0 ? 'text-positive' : 'text-danger'">
             {{ couponMessage }}
           </p>
         </div>
 
         <!-- Breakdown -->
         <div class="space-y-3 text-xs pt-2">
-          <div class="flex justify-between text-stone-600">
+          <div class="flex justify-between text-muted-foreground">
             <span>Bag Subtotal</span>
-            <span class="font-bold text-stone-900">{{ cartStore.formattedSubtotal }}</span>
+            <span class="font-bold text-foreground">{{ cartStore.formattedSubtotal }}</span>
           </div>
 
-          <div v-if="appliedDiscount > 0" class="flex justify-between text-emerald-600 font-semibold">
+          <div v-if="appliedDiscount > 0" class="flex justify-between text-positive font-semibold">
             <span>Promo Discount</span>
             <span>- ₹{{ appliedDiscount.toFixed(2) }}</span>
           </div>
 
-          <div class="flex justify-between text-stone-600">
+          <div class="flex justify-between text-muted-foreground">
             <span>Estimated Express Shipping</span>
-            <span class="font-bold text-stone-900">{{ finalShippingFee == 0 ? 'Free' : ('₹' + finalShippingFee.toFixed(2)) }}</span>
+            <span class="font-bold text-foreground">{{ finalShippingFee == 0 ? 'Free' : ('₹' + finalShippingFee.toFixed(2)) }}</span>
           </div>
 
-          <div class="flex justify-between text-stone-600">
+          <div class="flex justify-between text-muted-foreground">
             <span>Estimated Taxes</span>
-            <span class="font-bold text-stone-900">Included (₹0.00)</span>
+            <span class="font-bold text-foreground">Included (₹0.00)</span>
           </div>
 
-          <div class="flex justify-between text-base font-bold text-stone-900 pt-3 border-t border-stone-200">
+          <div class="flex justify-between text-base font-bold text-foreground pt-3 border-t border-border">
             <span>Final Total</span>
             <span class="text-xl">₹{{ finalTotal.toFixed(2) }}</span>
           </div>
@@ -184,12 +184,12 @@
 
         <router-link
           :to="{ path: '/checkout', query: appliedCouponCode ? { coupon: appliedCouponCode } : {} }"
-          class="w-full block text-center py-4 rounded-full bg-stone-900 text-white font-bold text-sm hover:bg-black transition shadow-lg hover:scale-[1.02]"
+          class="w-full block text-center py-4 rounded-lg bg-primary text-primary-foreground font-bold text-sm hover:bg-primary/90 transition shadow-lg hover:scale-[1.02]"
         >
           Proceed to Checkout →
         </router-link>
 
-        <div class="text-[11px] text-stone-600 space-y-1 text-center">
+        <div class="text-[11px] text-muted-foreground space-y-1 text-center">
           <p>🔒 256-bit SSL Encrypted Checkout</p>
           <p>Cash on Delivery & Razorpay Accepted</p>
         </div>

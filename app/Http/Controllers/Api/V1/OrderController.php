@@ -41,6 +41,16 @@ class OrderController extends BaseApiController
         return $this->successResponse($order);
     }
 
+    public function showByNumber(Request $request, string $orderNumber): JsonResponse
+    {
+        $order = Order::where('user_id', $request->user()->id)
+            ->where('order_number', $orderNumber)
+            ->with(['items.product.primaryImage', 'addresses', 'statusHistories', 'payments'])
+            ->firstOrFail();
+
+        return $this->successResponse($order);
+    }
+
     public function store(Request $request): JsonResponse
     {
         $request->validate([

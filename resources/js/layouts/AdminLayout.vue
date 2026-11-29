@@ -1,17 +1,17 @@
 <template>
-  <div class="min-h-screen flex bg-stone-100 text-stone-900 font-sans">
+  <div class="min-h-screen flex bg-background text-foreground font-sans">
     <!-- Admin Sidebar -->
-    <aside class="w-64 bg-stone-900 text-white flex-shrink-0 flex flex-col justify-between hidden md:flex border-r border-stone-800">
+    <aside class="w-64 bg-card text-foreground flex-shrink-0 flex flex-col justify-between hidden md:flex border-r border-border">
       <div>
         <!-- Logo -->
-        <div class="p-6 border-b border-stone-800 flex items-center justify-between">
+        <div class="p-6 border-b border-border flex items-center justify-between">
           <router-link to="/admin" class="flex items-center space-x-2.5">
-            <span class="w-8 h-8 rounded-full bg-[#EBC8C5] text-stone-900 flex items-center justify-center font-serif font-bold text-sm">
+            <span class="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm">
               S
             </span>
             <div class="flex flex-col">
-              <span class="font-serif font-bold tracking-wider text-base text-white">SAFE<span class="text-[#A7B5A0]">CELL</span></span>
-              <span class="text-[9px] uppercase tracking-widest text-[#EBC8C5] -mt-1 font-bold">Admin Console</span>
+              <span class="font-bold tracking-wider text-base text-foreground">SAFE<span class="text-primary">CELL</span></span>
+              <span class="text-[9px] uppercase tracking-widest text-muted-foreground -mt-1 font-bold">Admin Console</span>
             </div>
           </router-link>
         </div>
@@ -20,8 +20,8 @@
         <nav class="p-4 space-y-1 text-xs font-semibold">
           <router-link
             to="/admin"
-            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-xl transition"
-            :class="$route.path === '/admin' ? 'bg-[#EBC8C5] text-stone-950 font-bold' : 'text-stone-300 hover:bg-stone-800 hover:text-white'"
+            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-lg transition"
+            :class="$route.path === '/admin' ? 'nav-item-active' : 'nav-item-hover text-muted-foreground'"
           >
             <span>📊</span>
             <span>Dashboard</span>
@@ -29,8 +29,8 @@
 
           <router-link
             to="/admin/products"
-            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-xl transition"
-            :class="$route.path.includes('/admin/products') ? 'bg-[#EBC8C5] text-stone-950 font-bold' : 'text-stone-300 hover:bg-stone-800 hover:text-white'"
+            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-lg transition"
+            :class="$route.path.includes('/admin/products') ? 'nav-item-active' : 'nav-item-hover text-muted-foreground'"
           >
             <span>🧴</span>
             <span>Products</span>
@@ -38,8 +38,8 @@
 
           <router-link
             to="/admin/categories"
-            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-xl transition"
-            :class="$route.path.includes('/admin/categories') ? 'bg-[#EBC8C5] text-stone-950 font-bold' : 'text-stone-300 hover:bg-stone-800 hover:text-white'"
+            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-lg transition"
+            :class="$route.path.includes('/admin/categories') ? 'nav-item-active' : 'nav-item-hover text-muted-foreground'"
           >
             <span>📁</span>
             <span>Categories</span>
@@ -47,8 +47,8 @@
 
           <router-link
             to="/admin/brands"
-            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-xl transition"
-            :class="$route.path.includes('/admin/brands') ? 'bg-[#EBC8C5] text-stone-950 font-bold' : 'text-stone-300 hover:bg-stone-800 hover:text-white'"
+            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-lg transition"
+            :class="$route.path.includes('/admin/brands') ? 'nav-item-active' : 'nav-item-hover text-muted-foreground'"
           >
             <span>🏷</span>
             <span>Brands</span>
@@ -56,8 +56,8 @@
 
           <router-link
             to="/admin/orders"
-            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-xl transition"
-            :class="$route.path.includes('/admin/orders') ? 'bg-[#EBC8C5] text-stone-950 font-bold' : 'text-stone-300 hover:bg-stone-800 hover:text-white'"
+            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-lg transition"
+            :class="$route.path.includes('/admin/orders') ? 'nav-item-active' : 'nav-item-hover text-muted-foreground'"
           >
             <span>📦</span>
             <span>Orders</span>
@@ -65,8 +65,8 @@
 
           <router-link
             to="/admin/customers"
-            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-xl transition"
-            :class="$route.path.includes('/admin/customers') ? 'bg-[#EBC8C5] text-stone-950 font-bold' : 'text-stone-300 hover:bg-stone-800 hover:text-white'"
+            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-lg transition"
+            :class="$route.path.includes('/admin/customers') ? 'nav-item-active' : 'nav-item-hover text-muted-foreground'"
           >
             <span>👥</span>
             <span>Customers</span>
@@ -74,8 +74,8 @@
 
           <router-link
             to="/admin/inventory"
-            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-xl transition"
-            :class="$route.path.includes('/admin/inventory') ? 'bg-[#EBC8C5] text-stone-950 font-bold' : 'text-stone-300 hover:bg-stone-800 hover:text-white'"
+            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-lg transition"
+            :class="$route.path.includes('/admin/inventory') ? 'nav-item-active' : 'nav-item-hover text-muted-foreground'"
           >
             <span>📈</span>
             <span>Inventory</span>
@@ -83,8 +83,8 @@
 
           <router-link
             to="/admin/coupons"
-            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-xl transition"
-            :class="$route.path.includes('/admin/coupons') ? 'bg-[#EBC8C5] text-stone-950 font-bold' : 'text-stone-300 hover:bg-stone-800 hover:text-white'"
+            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-lg transition"
+            :class="$route.path.includes('/admin/coupons') ? 'nav-item-active' : 'nav-item-hover text-muted-foreground'"
           >
             <span>🎟</span>
             <span>Coupons</span>
@@ -92,8 +92,8 @@
 
           <router-link
             to="/admin/banners"
-            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-xl transition"
-            :class="$route.path.includes('/admin/banners') ? 'bg-[#EBC8C5] text-stone-950 font-bold' : 'text-stone-300 hover:bg-stone-800 hover:text-white'"
+            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-lg transition"
+            :class="$route.path.includes('/admin/banners') ? 'nav-item-active' : 'nav-item-hover text-muted-foreground'"
           >
             <span>🖼</span>
             <span>Banners</span>
@@ -101,8 +101,8 @@
 
           <router-link
             to="/admin/reviews"
-            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-xl transition"
-            :class="$route.path.includes('/admin/reviews') ? 'bg-[#EBC8C5] text-stone-950 font-bold' : 'text-stone-300 hover:bg-stone-800 hover:text-white'"
+            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-lg transition"
+            :class="$route.path.includes('/admin/reviews') ? 'nav-item-active' : 'nav-item-hover text-muted-foreground'"
           >
             <span>⭐</span>
             <span>Reviews</span>
@@ -110,8 +110,8 @@
 
           <router-link
             to="/admin/settings"
-            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-xl transition"
-            :class="$route.path.includes('/admin/settings') ? 'bg-[#EBC8C5] text-stone-950 font-bold' : 'text-stone-300 hover:bg-stone-800 hover:text-white'"
+            class="flex items-center space-x-3 px-3.5 py-2.5 rounded-lg transition"
+            :class="$route.path.includes('/admin/settings') ? 'nav-item-active' : 'nav-item-hover text-muted-foreground'"
           >
             <span>⚙</span>
             <span>Site Settings</span>
@@ -120,17 +120,17 @@
       </div>
 
       <!-- Bottom Storefront Switcher -->
-      <div class="p-4 border-t border-stone-800 space-y-2 text-xs">
+      <div class="p-4 border-t border-border space-y-2 text-xs">
         <router-link
           to="/"
-          class="flex items-center space-x-2 text-stone-300 hover:text-white py-2 px-3 rounded-lg hover:bg-stone-800 transition"
+          class="flex items-center space-x-2 text-muted-foreground hover:text-foreground py-2 px-3 rounded-lg hover:bg-muted transition"
         >
           <span>🌐</span>
           <span>View Public Storefront</span>
         </router-link>
         <button
           @click="handleLogout"
-          class="w-full flex items-center space-x-2 text-rose-400 hover:text-rose-300 py-2 px-3 rounded-lg hover:bg-stone-800 transition"
+          class="w-full flex items-center space-x-2 text-danger hover:text-danger/80 py-2 px-3 rounded-lg hover:bg-danger-bg transition"
         >
           <span>⏻</span>
           <span>Sign Out</span>
@@ -141,19 +141,19 @@
     <!-- Admin Main Body -->
     <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
       <!-- Top Bar -->
-      <header class="bg-white border-b border-stone-200 h-16 flex items-center justify-between px-6 sticky top-0 z-30 shadow-xs">
+      <header class="bg-card border-b border-border h-16 flex items-center justify-between px-6 sticky top-0 z-30 shadow-xs">
         <div class="flex items-center space-x-4">
-          <span class="font-serif font-bold text-lg text-stone-900">
+          <span class="font-bold text-lg text-foreground">
             SafeCell Management Console
           </span>
         </div>
 
         <div class="flex items-center space-x-4 text-xs font-semibold">
-          <router-link to="/" class="text-stone-600 hover:text-stone-900 underline">
+          <router-link to="/" class="text-muted-foreground hover:text-foreground underline">
             Open Storefront ↗
           </router-link>
-          <div class="flex items-center space-x-2 bg-stone-100 py-1.5 px-3 rounded-full">
-            <span class="w-5 h-5 rounded-full bg-stone-900 text-white flex items-center justify-center text-[10px] font-bold">
+          <div class="flex items-center space-x-2 bg-muted py-1.5 px-3 rounded-full">
+            <span class="w-5 h-5 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-[10px] font-bold">
               A
             </span>
             <span>{{ authStore.user?.name || 'Admin' }}</span>

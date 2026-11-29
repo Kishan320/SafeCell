@@ -1,13 +1,13 @@
 <template>
-  <div class="group relative bg-white rounded-2xl p-4 transition-all duration-300 hover:shadow-xl border border-stone-100 flex flex-col justify-between">
-    
+  <div class="group relative bg-card border border-border rounded-xl shadow-sm card-hover p-4 transition-all duration-300 hover:shadow-xl flex flex-col justify-between">
+
     <!-- Top Badges & Wishlist -->
-    <div class="relative w-full aspect-square bg-[#FAF7F2] rounded-xl overflow-hidden mb-4 flex items-center justify-center">
+    <div class="relative w-full aspect-square bg-muted rounded-lg overflow-hidden mb-4 flex items-center justify-center">
       
       <!-- Discount Badge -->
       <span
         v-if="product.discount_percentage > 0"
-        class="absolute top-2.5 left-2.5 z-10 bg-[#EBC8C5] text-[#292929] text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-full uppercase shadow-sm"
+        class="absolute top-2.5 left-2.5 z-10 bg-secondary text-secondary-foreground text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-full uppercase shadow-sm"
       >
         {{ product.discount_percentage }}% OFF
       </span>
@@ -15,7 +15,7 @@
       <!-- New / Best Seller Badge -->
       <span
         v-else-if="product.is_bestseller"
-        class="absolute top-2.5 left-2.5 z-10 bg-[#A7B5A0] text-white text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-full uppercase shadow-sm"
+        class="absolute top-2.5 left-2.5 z-10 bg-primary text-primary-foreground text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-full uppercase shadow-sm"
       >
         Best Seller
       </span>
@@ -23,12 +23,12 @@
       <!-- Wishlist Heart Button -->
       <button
         @click.stop="toggleWishlist"
-        class="absolute top-2.5 right-2.5 z-10 p-2 rounded-full bg-white/90 backdrop-blur-sm shadow hover:scale-110 transition-transform"
+        class="absolute top-2.5 right-2.5 z-10 p-2 rounded-full bg-card/90 backdrop-blur-sm shadow hover:scale-110 transition-transform"
         :title="inWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'"
       >
         <svg
           class="w-4 h-4 transition-colors"
-          :class="inWishlist ? 'text-rose-500 fill-current' : 'text-stone-400 hover:text-stone-700'"
+          :class="inWishlist ? 'text-danger fill-current' : 'text-muted-foreground hover:text-foreground'"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -52,7 +52,7 @@
       <!-- Quick View Hover Button -->
       <button
         @click="$emit('quick-view', product)"
-        class="absolute bottom-3 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-white/95 text-stone-800 text-xs font-semibold px-4 py-2 rounded-full shadow-lg hover:bg-stone-900 hover:text-white whitespace-nowrap"
+        class="absolute bottom-3 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-card/95 text-foreground text-xs font-semibold px-4 py-2 rounded-lg shadow-lg hover:bg-primary hover:text-primary-foreground whitespace-nowrap"
       >
         Quick View
       </button>
@@ -60,13 +60,13 @@
 
     <!-- Product Info Details -->
     <div class="flex flex-col flex-1">
-      <div class="flex items-center justify-between text-[11px] text-stone-600 mb-1">
+      <div class="flex items-center justify-between text-[11px] text-muted-foreground mb-1">
         <span class="uppercase tracking-wider font-medium truncate max-w-[120px]">{{ product.brand?.name || 'SafeCell' }}</span>
-        <span v-if="product.unit" class="text-stone-600 font-medium">{{ product.unit }}</span>
+        <span v-if="product.unit" class="text-muted-foreground font-medium">{{ product.unit }}</span>
       </div>
 
       <router-link :to="`/product/${product.slug}`" class="block">
-        <h3 class="font-serif text-sm sm:text-base font-semibold text-stone-900 group-hover:text-stone-600 transition-colors line-clamp-2 leading-snug min-h-[2.5rem]">
+        <h3 class="text-sm sm:text-base font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug min-h-[2.5rem]">
           {{ product.name }}
         </h3>
       </router-link>
@@ -77,14 +77,14 @@
       </div>
 
       <!-- Pricing & Add to Cart -->
-      <div class="mt-auto pt-2 border-t border-stone-50 flex items-center justify-between">
+      <div class="mt-auto pt-2 border-t border-border flex items-center justify-between">
         <div class="flex items-baseline space-x-1.5">
-          <span class="text-base sm:text-lg font-bold text-stone-900">
+          <span class="text-base sm:text-lg font-bold text-foreground">
             {{ product.formatted_final_price || ('₹' + Number(product.price).toFixed(2)) }}
           </span>
           <span
             v-if="product.discount > 0"
-            class="text-xs text-stone-600 line-through font-normal"
+            class="text-xs text-muted-foreground line-through font-normal"
           >
             {{ product.formatted_price }}
           </span>
@@ -93,7 +93,7 @@
         <button
           @click="addToBag"
           :disabled="adding || product.stock <= 0"
-          class="p-2 sm:px-3 sm:py-2 rounded-full bg-stone-900 text-white hover:bg-black transition-colors disabled:bg-stone-300 disabled:cursor-not-allowed flex items-center space-x-1 text-xs font-semibold"
+          class="p-2 sm:px-3 sm:py-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors disabled:bg-muted disabled:text-muted-foreground disabled:cursor-not-allowed flex items-center space-x-1 text-xs font-semibold"
           :title="product.stock <= 0 ? 'Out of Stock' : 'Add to Bag'"
         >
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

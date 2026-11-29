@@ -3,101 +3,101 @@
         <!-- Header -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h1 class="font-serif text-2xl font-bold text-charcoal">Storefront Settings</h1>
-                <p class="text-sm text-neutral-500">Configure global platform metadata, delivery thresholds, and contact info</p>
+                <h1 class="text-2xl font-bold text-foreground">Storefront Settings</h1>
+                <p class="text-sm text-muted-foreground">Configure global platform metadata, delivery thresholds, and contact info</p>
             </div>
         </div>
 
-        <div v-if="loading" class="p-12 text-center bg-white rounded-xl border border-neutral-100">
-            <Loader2 class="w-8 h-8 animate-spin text-charcoal mx-auto mb-2" />
-            <p class="text-sm text-neutral-500">Loading settings...</p>
+        <div v-if="loading" class="p-12 text-center bg-card rounded-xl border border-border">
+            <Loader2 class="w-8 h-8 animate-spin text-primary mx-auto mb-2" />
+            <p class="text-sm text-muted-foreground">Loading settings...</p>
         </div>
 
         <form v-else @submit.prevent="saveSettings" class="space-y-6">
             <!-- Brand & Tagline -->
-            <div class="bg-white p-6 rounded-xl border border-neutral-100 shadow-sm space-y-4">
-                <h3 class="font-serif font-bold text-lg text-charcoal border-b border-neutral-100 pb-3">Brand Identity</h3>
+            <div class="bg-card p-6 rounded-xl border border-border shadow-sm space-y-4">
+                <h3 class="font-bold text-lg text-foreground border-b border-border pb-3">Brand Identity</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-medium text-neutral-700 mb-1">Store Name</label>
+                        <label class="block text-xs font-medium text-foreground mb-1">Store Name</label>
                         <input
                             v-model="form.site_name"
                             type="text"
-                            class="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:ring-1 focus:ring-charcoal outline-none"
+                            class="w-full px-3 py-2 text-sm bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
                         />
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-neutral-700 mb-1">Tagline</label>
+                        <label class="block text-xs font-medium text-foreground mb-1">Tagline</label>
                         <input
                             v-model="form.site_tagline"
                             type="text"
-                            class="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:ring-1 focus:ring-charcoal outline-none"
+                            class="w-full px-3 py-2 text-sm bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
                         />
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-neutral-700 mb-1">Announcement Bar Message</label>
+                    <label class="block text-xs font-medium text-foreground mb-1">Announcement Bar Message</label>
                     <input
                         v-model="form.announcement_text"
                         type="text"
                         placeholder="Complimentary Luxury Samples on all orders over ₹999 ✨ Free shipping worldwide"
-                        class="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:ring-1 focus:ring-charcoal outline-none"
+                        class="w-full px-3 py-2 text-sm bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
                     />
                 </div>
             </div>
 
             <!-- Shipping & Commercials -->
-            <div class="bg-white p-6 rounded-xl border border-neutral-100 shadow-sm space-y-4">
-                <h3 class="font-serif font-bold text-lg text-charcoal border-b border-neutral-100 pb-3">Shipping & Checkout Rules</h3>
+            <div class="bg-card p-6 rounded-xl border border-border shadow-sm space-y-4">
+                <h3 class="font-bold text-lg text-foreground border-b border-border pb-3">Shipping & Checkout Rules</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-medium text-neutral-700 mb-1">Free Shipping Minimum (₹)</label>
+                        <label class="block text-xs font-medium text-foreground mb-1">Free Shipping Minimum (₹)</label>
                         <input
                             v-model="form.free_shipping_threshold"
                             type="number"
-                            class="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:ring-1 focus:ring-charcoal outline-none"
+                            class="w-full px-3 py-2 text-sm bg-card border border-border rounded-lg text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
                         />
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-neutral-700 mb-1">Standard Shipping Fee (₹)</label>
+                        <label class="block text-xs font-medium text-foreground mb-1">Standard Shipping Fee (₹)</label>
                         <input
                             v-model="form.shipping_fee"
                             type="number"
-                            class="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:ring-1 focus:ring-charcoal outline-none"
+                            class="w-full px-3 py-2 text-sm bg-card border border-border rounded-lg text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
                         />
                     </div>
                 </div>
             </div>
 
             <!-- Contact & Socials -->
-            <div class="bg-white p-6 rounded-xl border border-neutral-100 shadow-sm space-y-4">
-                <h3 class="font-serif font-bold text-lg text-charcoal border-b border-neutral-100 pb-3">Support & Legal Details</h3>
+            <div class="bg-card p-6 rounded-xl border border-border shadow-sm space-y-4">
+                <h3 class="font-bold text-lg text-foreground border-b border-border pb-3">Support & Legal Details</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-medium text-neutral-700 mb-1">Support Email</label>
+                        <label class="block text-xs font-medium text-foreground mb-1">Support Email</label>
                         <input
                             v-model="form.contact_email"
                             type="email"
-                            class="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:ring-1 focus:ring-charcoal outline-none"
+                            class="w-full px-3 py-2 text-sm bg-card border border-border rounded-lg text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
                         />
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-neutral-700 mb-1">Helpline Phone</label>
+                        <label class="block text-xs font-medium text-foreground mb-1">Helpline Phone</label>
                         <input
                             v-model="form.contact_phone"
                             type="text"
-                            class="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:ring-1 focus:ring-charcoal outline-none"
+                            class="w-full px-3 py-2 text-sm bg-card border border-border rounded-lg text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
                         />
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-neutral-700 mb-1">Physical Address</label>
+                    <label class="block text-xs font-medium text-foreground mb-1">Physical Address</label>
                     <textarea
                         v-model="form.contact_address"
                         rows="2"
-                        class="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:ring-1 focus:ring-charcoal outline-none"
+                        class="w-full px-3 py-2 text-sm bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
                     ></textarea>
                 </div>
             </div>
@@ -107,7 +107,7 @@
                 <button
                     type="submit"
                     :disabled="saving"
-                    class="px-6 py-2.5 bg-charcoal hover:bg-neutral-800 text-white rounded-lg text-sm font-medium transition-colors shadow-sm flex items-center space-x-2 disabled:opacity-50"
+                    class="px-6 py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg text-sm font-medium transition-colors shadow-sm flex items-center space-x-2 disabled:opacity-50"
                 >
                     <Loader2 v-if="saving" class="w-4 h-4 animate-spin" />
                     <span>{{ saving ? 'Saving Changes...' : 'Save Settings' }}</span>

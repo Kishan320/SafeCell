@@ -4,17 +4,17 @@
     <div @click="$emit('close')" class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"></div>
 
     <!-- Modal Box -->
-    <div class="relative bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl z-10 overflow-hidden border border-stone-200">
+    <div class="relative bg-card rounded-xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl z-10 overflow-hidden border border-border">
       <button
         @click="$emit('close')"
-        class="absolute top-4 right-4 p-2 text-stone-400 hover:text-stone-800 transition rounded-full hover:bg-stone-100"
+        class="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground transition rounded-full hover:bg-muted"
       >
         ✕
       </button>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
         <!-- Image -->
-        <div class="aspect-square bg-[#FAF7F2] rounded-2xl flex items-center justify-center p-6 border border-stone-100">
+        <div class="aspect-square bg-muted rounded-xl flex items-center justify-center p-6 border border-border">
           <img
             :src="product.thumbnail || '/storage/def.png'"
             :alt="product.name"
@@ -24,10 +24,10 @@
 
         <!-- Details -->
         <div>
-          <span class="text-[11px] uppercase tracking-widest font-semibold text-stone-600">
+          <span class="text-[11px] uppercase tracking-widest font-semibold text-muted-foreground">
             {{ product.brand?.name || 'SafeCell' }} • {{ product.unit }}
           </span>
-          <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 mt-1 leading-snug">
+          <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-1 leading-snug">
             {{ product.name }}
           </h2>
 
@@ -36,44 +36,44 @@
           </div>
 
           <div class="flex items-baseline space-x-2 my-3">
-            <span class="text-2xl font-bold text-stone-900">
+            <span class="text-2xl font-bold text-foreground">
               {{ product.formatted_final_price || ('₹' + Number(product.price).toFixed(2)) }}
             </span>
-            <span v-if="product.discount > 0" class="text-sm text-stone-600 line-through">
+            <span v-if="product.discount > 0" class="text-sm text-muted-foreground line-through">
               {{ product.formatted_price }}
             </span>
-            <span v-if="product.discount_percentage > 0" class="px-2 py-0.5 rounded-full bg-[#EBC8C5] text-stone-900 text-[10px] font-bold">
+            <span v-if="product.discount_percentage > 0" class="px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground text-[10px] font-bold">
               SAVE {{ product.discount_percentage }}%
             </span>
           </div>
 
-          <p class="text-xs text-stone-600 line-clamp-3 leading-relaxed mb-4">
+          <p class="text-xs text-muted-foreground line-clamp-3 leading-relaxed mb-4">
             {{ product.short_description || product.description }}
           </p>
 
           <!-- Skin type & Step Tags -->
           <div class="flex flex-wrap gap-2 mb-6 text-[11px]">
-            <span v-if="product.skin_type" class="px-2.5 py-1 rounded-md bg-[#FAF7F2] text-stone-700 border border-stone-200">
+            <span v-if="product.skin_type" class="px-2.5 py-1 rounded-md bg-muted text-foreground border border-border">
               Skin: {{ product.skin_type }}
             </span>
-            <span v-if="product.routine_step" class="px-2.5 py-1 rounded-md bg-[#FAF7F2] text-stone-700 border border-stone-200">
+            <span v-if="product.routine_step" class="px-2.5 py-1 rounded-md bg-muted text-foreground border border-border">
               Step: {{ product.routine_step }}
             </span>
           </div>
 
           <!-- Add to Bag Action -->
           <div class="flex items-center space-x-3">
-            <div class="flex items-center border border-stone-200 rounded-full overflow-hidden bg-stone-50">
+            <div class="flex items-center border border-border rounded-lg overflow-hidden bg-muted">
               <button
                 @click="qty = Math.max(1, qty - 1)"
-                class="px-3 py-2 text-xs text-stone-600 hover:bg-stone-200"
+                class="px-3 py-2 text-xs text-muted-foreground hover:bg-border"
               >
                 -
               </button>
-              <span class="px-3 text-xs font-semibold text-stone-800">{{ qty }}</span>
+              <span class="px-3 text-xs font-semibold text-foreground">{{ qty }}</span>
               <button
                 @click="qty++"
-                class="px-3 py-2 text-xs text-stone-600 hover:bg-stone-200"
+                class="px-3 py-2 text-xs text-muted-foreground hover:bg-border"
               >
                 +
               </button>
@@ -82,7 +82,7 @@
             <button
               @click="addToBag"
               :disabled="adding || product.stock <= 0"
-              class="flex-1 py-3 px-6 rounded-full bg-stone-900 text-white font-semibold text-xs hover:bg-black transition shadow-md disabled:bg-stone-300"
+              class="flex-1 py-3 px-6 rounded-lg bg-primary text-primary-foreground font-semibold text-xs hover:bg-primary/90 transition shadow-md disabled:bg-muted disabled:text-muted-foreground"
             >
               {{ adding ? 'Adding...' : (product.stock <= 0 ? 'Out of Stock' : 'Add to Bag') }}
             </button>
@@ -91,7 +91,7 @@
           <router-link
             :to="`/product/${product.slug}`"
             @click="$emit('close')"
-            class="block text-center text-xs text-stone-500 hover:text-stone-900 underline mt-4 font-medium"
+            class="block text-center text-xs text-muted-foreground hover:text-foreground underline mt-4 font-medium"
           >
             View Full Formula & Clinical Trials →
           </router-link>

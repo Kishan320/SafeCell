@@ -1,49 +1,268 @@
 @import "tailwindcss";
 
+/* ============================================================
+   SafeCell Design System — aligned with BillSathi
+   Slate background, blue primary, violet accent, 10px radius
+   ============================================================ */
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-positive: var(--positive);
+  --color-positive-bg: var(--positive-bg);
+
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+
+  --color-violet: var(--violet);
+  --color-violet-bg: var(--violet-bg);
+
+  --radius: 10px;
+  --border-radius: var(--radius);
+  --border-radius-sm: calc(var(--radius) - 4px);
+  --border-radius-md: var(--radius);
+  --border-radius-lg: calc(var(--radius) + 2px);
+  --border-radius-xl: calc(var(--radius) + 6px);
+
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-card-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-card-lg: 0 8px 30px rgba(0,0,0,0.10);
+  --shadow-drawer: -4px 0 40px rgba(0,0,0,0.12);
+}
+
 @layer base {
   :root {
-    --color-ivory: #FAF7F2;
-    --color-cream: #F2EAE0;
-    --color-blush: #EBC8C5;
-    --color-peach: #F3D8C8;
-    --color-sage: #A7B5A0;
-    --color-charcoal: #292929;
+    --background: #F8FAFC;
+    --foreground: #0F172A;
+    --primary: #1D4ED8;
+    --primary-foreground: #FFFFFF;
+    --secondary: #EFF6FF;
+    --secondary-foreground: #1E40AF;
+    --accent: #7C3AED;
+    --accent-foreground: #FFFFFF;
+    --muted: #F1F5F9;
+    --muted-foreground: #64748B;
+    --card: #FFFFFF;
+    --card-foreground: #0F172A;
+    --border: #E2E8F0;
+    --input: #E2E8F0;
+    --ring: #1D4ED8;
+    --positive: #059669;
+    --positive-bg: #ECFDF5;
+    --warning: #D97706;
+    --warning-bg: #FFFBEB;
+    --danger: #DC2626;
+    --danger-bg: #FEF2F2;
+    --info: #0284C7;
+    --info-bg: #F0F9FF;
+    --violet: #7C3AED;
+    --violet-bg: #F5F3FF;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: var(--color-ivory);
-    color: var(--color-charcoal);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, .font-serif {
-    font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-/* Custom smooth transitions and animations */
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.25s ease;
+/* ============================================================
+   Shared utility classes (from BillSathi)
+   ============================================================ */
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
 }
 
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
+.sidebar-transition {
+  transition: width 300ms ease, transform 300ms ease;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+.fade-in {
+  animation: fadeIn 200ms ease forwards;
 }
-::-webkit-scrollbar-track {
-  background: #FAF7F2;
+
+.slide-up {
+  animation: slideUp 200ms ease forwards;
 }
-::-webkit-scrollbar-thumb {
-  background: #EBC8C5;
-  border-radius: 9999px;
+
+.pulse-highlight {
+  animation: pulseHighlight 600ms ease;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #A7B5A0;
+
+.drawer-slide-in {
+  animation: drawerSlideIn 250ms ease forwards;
+}
+
+.scale-press {
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.scale-press:active {
+  transform: scale(0.97);
+}
+
+.skeleton-wave {
+  background: linear-gradient(90deg, var(--muted) 25%, #E8EDF2 50%, var(--muted) 75%);
+  background-size: 200% 100%;
+  animation: skeletonWave 1.5s infinite;
+}
+
+.text-hero-stat {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.card-hover {
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+
+.card-hover:hover {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  transform: translateY(-1px);
+}
+
+.nav-item-active {
+  background-color: var(--secondary);
+  color: var(--primary);
+}
+
+.nav-item-hover:hover {
+  background-color: var(--muted);
+}
+
+.status-active {
+  background-color: var(--positive-bg);
+  color: var(--positive);
+}
+
+.status-suspended {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+
+.status-onboarding {
+  background-color: var(--info-bg);
+  color: var(--info);
+}
+
+.status-review {
+  background-color: var(--warning-bg);
+  color: var(--warning);
+}
+
+.status-terminated {
+  background-color: #F8FAFC;
+  color: #94A3B8;
+}
+
+.status-lead {
+  background-color: var(--violet-bg);
+  color: var(--violet);
+}
+
+.gradient-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, #1E40AF 100%);
+}
+
+.gradient-violet {
+  background: linear-gradient(135deg, var(--accent) 0%, #5B21B6 100%);
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 4px;
+}
+
+/* Legacy SafeCell tokens kept for any remaining references */
+:root {
+  --color-ivory: #F8FAFC;
+  --color-cream: #F1F5F9;
+  --color-blush: #E2E8F0;
+  --color-peach: #E2E8F0;
+  --color-sage: #1D4ED8;
+  --color-charcoal: #0F172A;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseHighlight {
+  0% { background-color: transparent; }
+  30% { background-color: #FEF9C3; }
+  100% { background-color: transparent; }
+}
+
+@keyframes drawerSlideIn {
+  from { opacity: 0; transform: translateX(32px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes skeletonWave {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }

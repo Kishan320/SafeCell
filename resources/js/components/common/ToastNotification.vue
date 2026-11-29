@@ -11,19 +11,19 @@
       <div
         v-for="toast in toastStore.toasts"
         :key="toast.id"
-        class="max-w-md w-full bg-stone-900 text-white shadow-xl rounded-xl pointer-events-auto flex items-center p-4 border border-stone-800"
+        class="max-w-md w-full bg-primary text-primary-foreground shadow-xl rounded-xl pointer-events-auto flex items-center p-4 border border-primary/20"
       >
         <div class="flex-shrink-0 mr-3">
-          <span v-if="toast.type === 'success'" class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-sm font-bold">✓</span>
-          <span v-else-if="toast.type === 'error'" class="w-6 h-6 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center text-sm font-bold">✕</span>
-          <span v-else class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-sm font-bold">ℹ</span>
+          <span v-if="toast.type === 'success'" class="w-6 h-6 rounded-full bg-positive-bg text-positive flex items-center justify-center text-sm font-bold">✓</span>
+          <span v-else-if="toast.type === 'error'" class="w-6 h-6 rounded-full bg-danger-bg text-danger flex items-center justify-center text-sm font-bold">✕</span>
+          <span v-else class="w-6 h-6 rounded-full bg-warning-bg text-warning flex items-center justify-center text-sm font-bold">ℹ</span>
         </div>
         <div class="flex-1 text-sm font-medium pr-2">
           {{ toast.message }}
         </div>
         <button
           @click="toastStore.remove(toast.id)"
-          class="text-stone-400 hover:text-white transition text-xs uppercase tracking-wider font-semibold"
+          class="text-primary-foreground/60 hover:text-primary-foreground transition text-xs uppercase tracking-wider font-semibold"
         >
           ✕
         </button>

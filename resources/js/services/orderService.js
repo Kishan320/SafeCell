@@ -7,6 +7,9 @@ export default {
     getOrder(id) {
         return api.get(`/orders/${id}`);
     },
+    getOrderByNumber(orderNumber) {
+        return api.get(`/orders/number/${orderNumber}`);
+    },
     createOrder(payload) {
         return api.post('/orders', payload);
     },

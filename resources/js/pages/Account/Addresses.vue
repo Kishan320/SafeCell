@@ -1,25 +1,25 @@
 <template>
   <div>
     <div class="flex items-center justify-between mb-6">
-      <h2 class="font-serif text-xl font-bold text-stone-900">
+      <h2 class="text-xl font-bold text-foreground">
         Saved Addresses
       </h2>
       <button
         @click="openAddModal"
-        class="px-4 py-2 rounded-full bg-stone-900 text-white text-xs font-semibold hover:bg-black transition"
+        class="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition"
       >
         + Add New Address
       </button>
     </div>
 
     <!-- Loading -->
-    <div v-if="loading" class="text-center py-12 text-xs text-stone-500">
+    <div v-if="loading" class="text-center py-12 text-xs text-muted-foreground">
       Loading saved addresses...
     </div>
 
     <!-- Empty -->
-    <div v-else-if="addresses.length === 0" class="text-center py-12 bg-[#FAF7F2] rounded-2xl border border-stone-200 p-6">
-      <p class="text-xs text-stone-600">You have no saved addresses yet.</p>
+    <div v-else-if="addresses.length === 0" class="text-center py-12 bg-muted rounded-xl border border-border p-6">
+      <p class="text-xs text-muted-foreground">You have no saved addresses yet.</p>
     </div>
 
     <!-- Address Cards -->
@@ -27,35 +27,35 @@
       <div
         v-for="addr in addresses"
         :key="addr.id"
-        class="border rounded-2xl p-4 text-xs relative flex flex-col justify-between"
-        :class="addr.is_default ? 'border-stone-900 bg-stone-50' : 'border-stone-200 bg-white'"
+        class="border rounded-xl p-4 text-xs relative flex flex-col justify-between"
+        :class="addr.is_default ? 'border-primary bg-muted' : 'border-border bg-card'"
       >
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="font-bold text-stone-900 text-sm">{{ addr.name }}</span>
-            <span v-if="addr.is_default" class="px-2 py-0.5 rounded-full bg-stone-900 text-white text-[10px] font-bold">
+            <span class="font-bold text-foreground text-sm">{{ addr.name }}</span>
+            <span v-if="addr.is_default" class="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-[10px] font-bold">
               Default
             </span>
           </div>
-          <p class="text-stone-700 leading-relaxed">{{ addr.address_line_1 }}</p>
-          <p v-if="addr.address_line_2" class="text-stone-600">{{ addr.address_line_2 }}</p>
-          <p class="text-stone-700">{{ addr.city }}, {{ addr.state }} - {{ addr.postal_code }}</p>
-          <p class="text-stone-500 mt-2">Phone: {{ addr.phone }}</p>
+          <p class="text-foreground leading-relaxed">{{ addr.address_line_1 }}</p>
+          <p v-if="addr.address_line_2" class="text-muted-foreground">{{ addr.address_line_2 }}</p>
+          <p class="text-foreground">{{ addr.city }}, {{ addr.state }} - {{ addr.postal_code }}</p>
+          <p class="text-muted-foreground mt-2">Phone: {{ addr.phone }}</p>
         </div>
 
-        <div class="pt-4 border-t border-stone-100 mt-4 flex items-center justify-between text-[11px]">
+        <div class="pt-4 border-t border-border mt-4 flex items-center justify-between text-[11px]">
           <button
             v-if="!addr.is_default"
             @click="setDefault(addr.id)"
-            class="text-stone-700 hover:text-black font-semibold underline"
+            class="text-foreground hover:text-primary font-semibold underline"
           >
             Set as Default
           </button>
-          <span v-else class="text-stone-400">Default Address</span>
+          <span v-else class="text-muted-foreground">Default Address</span>
 
           <div class="flex space-x-2">
-            <button @click="editAddress(addr)" class="text-stone-600 hover:text-black font-semibold underline">Edit</button>
-            <button @click="deleteAddress(addr.id)" class="text-rose-600 hover:text-rose-800 font-semibold underline">Delete</button>
+            <button @click="editAddress(addr)" class="text-muted-foreground hover:text-foreground font-semibold underline">Edit</button>
+            <button @click="deleteAddress(addr.id)" class="text-danger hover:text-danger/80 font-semibold underline">Delete</button>
           </div>
         </div>
       </div>
@@ -64,54 +64,54 @@
     <!-- Add/Edit Modal -->
     <div v-if="showModal" class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4">
       <div @click="showModal = false" class="fixed inset-0 bg-black/40 backdrop-blur-sm"></div>
-      <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl z-10 border border-stone-200">
-        <h3 class="font-serif text-lg font-bold text-stone-900 mb-4">
+      <div class="relative bg-card rounded-xl max-w-md w-full p-6 shadow-2xl z-10 border border-border">
+        <h3 class="text-lg font-bold text-foreground mb-4">
           {{ editingId ? 'Edit Address' : 'Add New Address' }}
         </h3>
 
         <form @submit.prevent="saveAddress" class="space-y-3 text-xs">
           <div>
-            <label class="block font-semibold text-stone-700 mb-1">Full Name *</label>
-            <input v-model="form.name" required class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none" />
+            <label class="block font-semibold text-foreground mb-1">Full Name *</label>
+            <input v-model="form.name" required class="w-full p-2.5 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
           </div>
           <div>
-            <label class="block font-semibold text-stone-700 mb-1">Phone Number *</label>
-            <input v-model="form.phone" required type="tel" class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none" />
+            <label class="block font-semibold text-foreground mb-1">Phone Number *</label>
+            <input v-model="form.phone" required type="tel" class="w-full p-2.5 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
           </div>
           <div>
-            <label class="block font-semibold text-stone-700 mb-1">Address Line 1 *</label>
-            <input v-model="form.address_line_1" required class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none" />
+            <label class="block font-semibold text-foreground mb-1">Address Line 1 *</label>
+            <input v-model="form.address_line_1" required class="w-full p-2.5 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
           </div>
           <div>
-            <label class="block font-semibold text-stone-700 mb-1">Address Line 2 (Optional)</label>
-            <input v-model="form.address_line_2" class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none" />
+            <label class="block font-semibold text-foreground mb-1">Address Line 2 (Optional)</label>
+            <input v-model="form.address_line_2" class="w-full p-2.5 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block font-semibold text-stone-700 mb-1">City *</label>
-              <input v-model="form.city" required class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none" />
+              <label class="block font-semibold text-foreground mb-1">City *</label>
+              <input v-model="form.city" required class="w-full p-2.5 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
             </div>
             <div>
-              <label class="block font-semibold text-stone-700 mb-1">State *</label>
-              <input v-model="form.state" required class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none" />
+              <label class="block font-semibold text-foreground mb-1">State *</label>
+              <input v-model="form.state" required class="w-full p-2.5 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
             </div>
           </div>
           <div>
-            <label class="block font-semibold text-stone-700 mb-1">PIN Code *</label>
-            <input v-model="form.postal_code" required class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none" />
+            <label class="block font-semibold text-foreground mb-1">PIN Code *</label>
+            <input v-model="form.postal_code" required class="w-full p-2.5 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
           </div>
 
           <div class="pt-3 flex space-x-2">
             <button
               type="button"
               @click="showModal = false"
-              class="flex-1 py-2.5 border border-stone-300 rounded-xl text-stone-700 font-bold"
+              class="flex-1 py-2.5 border border-border rounded-lg bg-card text-foreground font-bold hover:bg-muted"
             >
               Cancel
             </button>
             <button
               type="submit"
-              class="flex-1 py-2.5 bg-stone-900 text-white rounded-xl font-bold hover:bg-black"
+              class="flex-1 py-2.5 bg-primary text-primary-foreground rounded-lg font-bold hover:bg-primary/90"
             >
               Save Address
             </button>

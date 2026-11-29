@@ -1,60 +1,60 @@
 <template>
   <div class="max-w-xl">
-    <h2 class="font-serif text-xl font-bold text-stone-900 mb-6">
+    <h2 class="text-xl font-bold text-foreground mb-6">
       Profile Settings
     </h2>
 
     <form @submit.prevent="updateProfile" class="space-y-4 text-xs">
       <div>
-        <label class="block font-semibold text-stone-700 mb-1">Full Name</label>
+        <label class="block font-semibold text-foreground mb-1">Full Name</label>
         <input
           v-model="name"
           required
-          class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none focus:border-stone-900 text-sm"
+          class="w-full p-2.5 bg-card border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
         />
       </div>
 
       <div>
-        <label class="block font-semibold text-stone-700 mb-1">Email Address</label>
+        <label class="block font-semibold text-foreground mb-1">Email Address</label>
         <input
           :value="authStore.user?.email"
           disabled
-          class="w-full p-2.5 bg-stone-100 border border-stone-300 rounded-xl text-stone-500 text-sm cursor-not-allowed"
+          class="w-full p-2.5 bg-muted border border-border rounded-lg text-muted-foreground text-sm cursor-not-allowed"
         />
-        <p class="text-[11px] text-stone-400 mt-1">Email cannot be changed directly.</p>
+        <p class="text-[11px] text-muted-foreground mt-1">Email cannot be changed directly.</p>
       </div>
 
       <div>
-        <label class="block font-semibold text-stone-700 mb-1">Phone Number</label>
+        <label class="block font-semibold text-foreground mb-1">Phone Number</label>
         <input
           v-model="phone"
           type="tel"
           placeholder="+91 98765 43210"
-          class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none focus:border-stone-900 text-sm"
+          class="w-full p-2.5 bg-card border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
         />
       </div>
 
-      <div class="pt-4 border-t border-stone-100">
-        <h3 class="font-serif font-bold text-stone-900 text-sm mb-3">Change Password (Optional)</h3>
+      <div class="pt-4 border-t border-border">
+        <h3 class="font-bold text-foreground text-sm mb-3">Change Password (Optional)</h3>
         
         <div class="space-y-3">
           <div>
-            <label class="block font-semibold text-stone-700 mb-1">New Password</label>
+            <label class="block font-semibold text-foreground mb-1">New Password</label>
             <input
               v-model="password"
               type="password"
               minlength="6"
               placeholder="Leave blank to keep current password"
-              class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none text-sm"
+              class="w-full p-2.5 bg-card border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
             />
           </div>
           <div>
-            <label class="block font-semibold text-stone-700 mb-1">Confirm New Password</label>
+            <label class="block font-semibold text-foreground mb-1">Confirm New Password</label>
             <input
               v-model="passwordConfirmation"
               type="password"
               placeholder="Confirm new password"
-              class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none text-sm"
+              class="w-full p-2.5 bg-card border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
             />
           </div>
         </div>
@@ -63,7 +63,7 @@
       <button
         type="submit"
         :disabled="saving"
-        class="mt-4 px-8 py-3 rounded-full bg-stone-900 text-white font-bold text-xs uppercase tracking-wider hover:bg-black transition shadow-md disabled:bg-stone-400"
+        class="mt-4 px-8 py-3 rounded-lg bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider hover:bg-primary/90 transition shadow-sm disabled:opacity-50"
       >
         {{ saving ? 'Saving Changes...' : 'Save Profile Changes' }}
       </button>

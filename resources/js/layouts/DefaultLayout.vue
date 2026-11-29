@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-[#FAF7F2] text-[#292929]">
+  <div class="min-h-screen flex flex-col bg-background text-foreground">
     <!-- Announcement Topbar -->
     <AnnouncementBar />
 

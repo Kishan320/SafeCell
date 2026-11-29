@@ -3,15 +3,15 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
       <div>
-        <h1 class="font-serif text-2xl font-bold text-stone-900">
+        <h1 class="text-2xl font-bold text-foreground">
           Product Formulations
         </h1>
-        <p class="text-xs text-stone-500 mt-0.5">Manage formulas, stock units, pricing and active visibility.</p>
+        <p class="text-xs text-muted-foreground mt-0.5">Manage formulas, stock units, pricing and active visibility.</p>
       </div>
 
       <button
         @click="openCreateModal"
-        class="px-5 py-2.5 rounded-full bg-stone-900 text-white font-bold text-xs hover:bg-black transition shadow-sm flex items-center space-x-2"
+        class="px-5 py-2.5 rounded-lg bg-primary text-primary-foreground font-bold text-xs hover:bg-primary/90 transition shadow-sm flex items-center space-x-2"
       >
         <span>+</span>
         <span>Add New Formulation</span>
@@ -19,28 +19,28 @@
     </div>
 
     <!-- Filters & Search Bar -->
-    <div class="bg-white p-4 rounded-2xl border border-stone-200 flex flex-wrap items-center justify-between gap-4 text-xs">
+    <div class="bg-card p-4 rounded-xl border border-border flex flex-wrap items-center justify-between gap-4 text-xs">
       <div class="flex items-center space-x-3 flex-1 min-w-[240px]">
         <input
           v-model="search"
           @keyup.enter="loadProducts"
           placeholder="Search by name or SKU..."
-          class="w-full p-2 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none text-xs"
+          class="w-full p-2 bg-card border border-border rounded-lg outline-none text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30"
         />
         <button
           @click="loadProducts"
-          class="px-4 py-2 bg-stone-900 text-white rounded-xl font-bold hover:bg-black"
+          class="px-4 py-2 bg-primary text-primary-foreground rounded-lg font-bold hover:bg-primary/90"
         >
           Search
         </button>
       </div>
 
       <div class="flex items-center space-x-2">
-        <label class="text-stone-500 font-semibold">Category:</label>
+        <label class="text-muted-foreground font-semibold">Category:</label>
         <select
           v-model="categoryFilter"
           @change="loadProducts"
-          class="p-2 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none font-semibold text-xs"
+          class="p-2 bg-card border border-border rounded-lg outline-none font-semibold text-xs text-foreground focus:ring-2 focus:ring-primary/30"
         >
           <option value="">All Categories</option>
           <option v-for="cat in categories" :key="cat.id" :value="cat.id">
@@ -51,13 +51,13 @@
     </div>
 
     <!-- Products Table -->
-    <div class="bg-white rounded-3xl border border-stone-200 shadow-xs overflow-hidden">
-      <div v-if="loading" class="text-center py-20 text-xs text-stone-500">
+    <div class="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
+      <div v-if="loading" class="text-center py-20 text-xs text-muted-foreground">
         Loading product formulations...
       </div>
 
       <table v-else class="w-full text-left text-xs">
-        <thead class="bg-stone-50 text-stone-400 border-b border-stone-200 uppercase tracking-wider text-[10px]">
+        <thead class="bg-muted text-muted-foreground border-b border-border uppercase tracking-wider text-[10px]">
           <tr>
             <th class="py-3 px-4">Formula</th>
             <th class="py-3 px-4">Category</th>
@@ -68,30 +68,30 @@
             <th class="py-3 px-4 text-right">Actions</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-stone-100">
-          <tr v-for="prod in products" :key="prod.id" class="hover:bg-stone-50/80 transition">
+        <tbody class="divide-y divide-border">
+          <tr v-for="prod in products" :key="prod.id" class="hover:bg-muted transition">
             <!-- Product Info -->
             <td class="py-3 px-4">
               <div class="flex items-center space-x-3">
-                <div class="w-12 h-12 rounded-lg bg-[#FAF7F2] p-1 flex items-center justify-center border border-stone-200 flex-shrink-0">
+                <div class="w-12 h-12 rounded-lg bg-muted p-1 flex items-center justify-center border border-border flex-shrink-0">
                   <img :src="prod.thumbnail || '/storage/def.png'" class="max-h-full max-w-full object-contain" />
                 </div>
                 <div>
-                  <p class="font-serif font-bold text-stone-900 text-sm leading-tight">{{ prod.name }}</p>
-                  <p class="font-mono text-[11px] text-stone-400 mt-0.5">{{ prod.sku }} • {{ prod.unit }}</p>
+                  <p class="font-bold text-foreground text-sm leading-tight">{{ prod.name }}</p>
+                  <p class="font-mono text-[11px] text-muted-foreground mt-0.5">{{ prod.sku }} • {{ prod.unit }}</p>
                 </div>
               </div>
             </td>
 
             <!-- Category -->
-            <td class="py-3 px-4 text-stone-600 font-medium">
+            <td class="py-3 px-4 text-foreground font-medium">
               {{ prod.category?.name || '—' }}
             </td>
 
             <!-- Price -->
             <td class="py-3 px-4">
-              <span class="font-bold text-stone-900">₹{{ Number(prod.price).toFixed(2) }}</span>
-              <span v-if="prod.discount > 0" class="block text-[10px] text-emerald-600 font-bold">
+              <span class="font-bold text-foreground">₹{{ Number(prod.price).toFixed(2) }}</span>
+              <span v-if="prod.discount > 0" class="block text-[10px] text-positive font-bold">
                 {{ prod.discount }}% Off
               </span>
             </td>
@@ -100,7 +100,7 @@
             <td class="py-3 px-4">
               <span
                 class="font-bold px-2 py-0.5 rounded-full text-[10px]"
-                :class="prod.stock <= 10 ? 'bg-rose-100 text-rose-800' : 'bg-stone-100 text-stone-800'"
+                :class="prod.stock <= 10 ? 'bg-danger-bg text-danger' : 'bg-muted text-foreground'"
               >
                 {{ prod.stock }} in stock
               </span>
@@ -109,9 +109,9 @@
             <!-- Flags -->
             <td class="py-3 px-4">
               <div class="flex flex-wrap gap-1 text-[9px] font-bold">
-                <span v-if="prod.is_featured" class="bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">Featured</span>
-                <span v-if="prod.is_bestseller" class="bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">Bestseller</span>
-                <span v-if="prod.is_new_arrival" class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded">New</span>
+                <span v-if="prod.is_featured" class="bg-warning-bg text-warning px-1.5 py-0.5 rounded">Featured</span>
+                <span v-if="prod.is_bestseller" class="bg-positive-bg text-positive px-1.5 py-0.5 rounded">Bestseller</span>
+                <span v-if="prod.is_new_arrival" class="bg-info-bg text-info px-1.5 py-0.5 rounded">New</span>
               </div>
             </td>
 
@@ -119,7 +119,7 @@
             <td class="py-3 px-4">
               <span
                 class="px-2 py-0.5 rounded-full text-[10px] font-bold"
-                :class="prod.status ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-600'"
+                :class="prod.status ? 'bg-positive-bg text-positive' : 'bg-muted text-muted-foreground'"
               >
                 {{ prod.status ? 'Active' : 'Draft' }}
               </span>
@@ -129,13 +129,13 @@
             <td class="py-3 px-4 text-right space-x-2">
               <button
                 @click="openEditModal(prod)"
-                class="text-stone-700 hover:text-black font-bold underline"
+                class="text-foreground hover:text-foreground font-bold underline"
               >
                 Edit
               </button>
               <button
                 @click="deleteProduct(prod.id)"
-                class="text-rose-600 hover:text-rose-800 font-bold underline"
+                class="text-danger hover:text-danger font-bold underline"
               >
                 Delete
               </button>
@@ -145,13 +145,13 @@
       </table>
 
       <!-- Pagination -->
-      <div v-if="pagination.last_page > 1" class="p-4 border-t border-stone-100 flex justify-between items-center text-xs">
-        <span class="text-stone-500">Total {{ pagination.total }} products</span>
+      <div v-if="pagination.last_page > 1" class="p-4 border-t border-border flex justify-between items-center text-xs">
+        <span class="text-muted-foreground">Total {{ pagination.total }} products</span>
         <div class="flex space-x-2">
           <button
             :disabled="pagination.current_page <= 1"
             @click="loadPage(pagination.current_page - 1)"
-            class="px-3 py-1 rounded border border-stone-200 disabled:opacity-30"
+            class="px-3 py-1 rounded-lg border border-border hover:bg-muted disabled:opacity-30"
           >
             Prev
           </button>
@@ -159,7 +159,7 @@
           <button
             :disabled="pagination.current_page >= pagination.last_page"
             @click="loadPage(pagination.current_page + 1)"
-            class="px-3 py-1 rounded border border-stone-200 disabled:opacity-30"
+            class="px-3 py-1 rounded-lg border border-border hover:bg-muted disabled:opacity-30"
           >
             Next
           </button>
@@ -171,8 +171,8 @@
     <div v-if="showModal" class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4">
       <div @click="showModal = false" class="fixed inset-0 bg-black/40 backdrop-blur-sm"></div>
       
-      <div class="relative bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl z-10 border border-stone-200 max-h-[90vh] overflow-y-auto">
-        <h3 class="font-serif text-xl font-bold text-stone-900 mb-6">
+      <div class="relative bg-card rounded-xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl z-10 border border-border max-h-[90vh] overflow-y-auto">
+        <h3 class="text-xl font-bold text-foreground mb-6">
           {{ editingId ? 'Edit Product Formulation' : 'Create New Product' }}
         </h3>
 
@@ -180,27 +180,27 @@
           <!-- Name & SKU -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="sm:col-span-2">
-              <label class="block font-bold text-stone-700 mb-1">Product Title *</label>
-              <input v-model="form.name" required class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none" />
+              <label class="block font-bold text-foreground mb-1">Product Title *</label>
+              <input v-model="form.name" required class="w-full p-2.5 bg-card border border-border rounded-lg outline-none text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30" />
             </div>
             <div>
-              <label class="block font-bold text-stone-700 mb-1">SKU</label>
-              <input v-model="form.sku" placeholder="Auto-generated" class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none" />
+              <label class="block font-bold text-foreground mb-1">SKU</label>
+              <input v-model="form.sku" placeholder="Auto-generated" class="w-full p-2.5 bg-card border border-border rounded-lg outline-none text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30" />
             </div>
           </div>
 
           <!-- Category & Brand -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block font-bold text-stone-700 mb-1">Category</label>
-              <select v-model="form.category_id" class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none">
+              <label class="block font-bold text-foreground mb-1">Category</label>
+              <select v-model="form.category_id" class="w-full p-2.5 bg-card border border-border rounded-lg outline-none text-foreground focus:ring-2 focus:ring-primary/30">
                 <option :value="null">None</option>
                 <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option>
               </select>
             </div>
             <div>
-              <label class="block font-bold text-stone-700 mb-1">Brand</label>
-              <select v-model="form.brand_id" class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none">
+              <label class="block font-bold text-foreground mb-1">Brand</label>
+              <select v-model="form.brand_id" class="w-full p-2.5 bg-card border border-border rounded-lg outline-none text-foreground focus:ring-2 focus:ring-primary/30">
                 <option :value="null">None</option>
                 <option v-for="b in brands" :key="b.id" :value="b.id">{{ b.name }}</option>
               </select>
@@ -210,32 +210,32 @@
           <!-- Price, Discount, Stock & Unit -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div>
-              <label class="block font-bold text-stone-700 mb-1">Price (₹) *</label>
-              <input v-model="form.price" type="number" step="0.01" required class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none" />
+              <label class="block font-bold text-foreground mb-1">Price (₹) *</label>
+              <input v-model="form.price" type="number" step="0.01" required class="w-full p-2.5 bg-card border border-border rounded-lg outline-none text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30" />
             </div>
             <div>
-              <label class="block font-bold text-stone-700 mb-1">Discount (%)</label>
-              <input v-model="form.discount" type="number" step="0.01" class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none" />
+              <label class="block font-bold text-foreground mb-1">Discount (%)</label>
+              <input v-model="form.discount" type="number" step="0.01" class="w-full p-2.5 bg-card border border-border rounded-lg outline-none text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30" />
             </div>
             <div>
-              <label class="block font-bold text-stone-700 mb-1">Initial Stock</label>
-              <input v-model="form.stock" type="number" class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none" />
+              <label class="block font-bold text-foreground mb-1">Initial Stock</label>
+              <input v-model="form.stock" type="number" class="w-full p-2.5 bg-card border border-border rounded-lg outline-none text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30" />
             </div>
             <div>
-              <label class="block font-bold text-stone-700 mb-1">Volume/Unit</label>
-              <input v-model="form.unit" placeholder="e.g. 30ml, 50g" class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none" />
+              <label class="block font-bold text-foreground mb-1">Volume/Unit</label>
+              <input v-model="form.unit" placeholder="e.g. 30ml, 50g" class="w-full p-2.5 bg-card border border-border rounded-lg outline-none text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30" />
             </div>
           </div>
 
           <!-- Skin Type & Routine Step -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block font-bold text-stone-700 mb-1">Skin Type</label>
-              <input v-model="form.skin_type" placeholder="e.g. Dry & Sensitive Skin" class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none" />
+              <label class="block font-bold text-foreground mb-1">Skin Type</label>
+              <input v-model="form.skin_type" placeholder="e.g. Dry & Sensitive Skin" class="w-full p-2.5 bg-card border border-border rounded-lg outline-none text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30" />
             </div>
             <div>
-              <label class="block font-bold text-stone-700 mb-1">Routine Step</label>
-              <select v-model="form.routine_step" class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none">
+              <label class="block font-bold text-foreground mb-1">Routine Step</label>
+              <select v-model="form.routine_step" class="w-full p-2.5 bg-card border border-border rounded-lg outline-none text-foreground focus:ring-2 focus:ring-primary/30">
                 <option value="Cleanse">Cleanse</option>
                 <option value="Tone">Tone</option>
                 <option value="Treat">Treat</option>
@@ -249,61 +249,61 @@
 
           <!-- Image Upload & URL -->
           <div>
-            <label class="block font-bold text-stone-700 mb-1">Product Thumbnail Image</label>
+            <label class="block font-bold text-foreground mb-1">Product Thumbnail Image</label>
             <div class="flex items-center space-x-3">
-              <input v-model="form.thumbnail" placeholder="/storage/product/serum-prod-1.png" class="flex-1 p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none" />
-              <label class="px-4 py-2.5 bg-stone-200 hover:bg-stone-300 rounded-xl font-bold cursor-pointer transition">
+              <input v-model="form.thumbnail" placeholder="/storage/product/serum-prod-1.png" class="flex-1 p-2.5 bg-card border border-border rounded-lg outline-none text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30" />
+              <label class="px-4 py-2.5 bg-card border border-border text-foreground hover:bg-muted rounded-lg font-bold cursor-pointer transition">
                 <span>Upload</span>
                 <input type="file" @change="uploadImage" class="hidden" accept="image/*" />
               </label>
             </div>
-            <p v-if="uploadingImage" class="text-xs text-amber-600 mt-1 font-bold">Uploading file...</p>
+            <p v-if="uploadingImage" class="text-xs text-warning mt-1 font-bold">Uploading file...</p>
           </div>
 
           <!-- Short Description -->
           <div>
-            <label class="block font-bold text-stone-700 mb-1">Short Summary</label>
-            <textarea v-model="form.short_description" rows="2" class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none"></textarea>
+            <label class="block font-bold text-foreground mb-1">Short Summary</label>
+            <textarea v-model="form.short_description" rows="2" class="w-full p-2.5 bg-card border border-border rounded-lg outline-none text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30"></textarea>
           </div>
 
           <!-- Ingredients -->
           <div>
-            <label class="block font-bold text-stone-700 mb-1">Key Ingredients & Actives</label>
-            <textarea v-model="form.ingredients" rows="2" class="w-full p-2.5 bg-[#FAF7F2] border border-stone-300 rounded-xl outline-none"></textarea>
+            <label class="block font-bold text-foreground mb-1">Key Ingredients & Actives</label>
+            <textarea v-model="form.ingredients" rows="2" class="w-full p-2.5 bg-card border border-border rounded-lg outline-none text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30"></textarea>
           </div>
 
           <!-- Flags & Status -->
           <div class="flex flex-wrap gap-4 pt-2">
             <label class="flex items-center space-x-2 cursor-pointer">
-              <input type="checkbox" v-model="form.is_featured" class="accent-stone-900" />
+              <input type="checkbox" v-model="form.is_featured" class="accent-primary" />
               <span class="font-bold">Featured Formula</span>
             </label>
             <label class="flex items-center space-x-2 cursor-pointer">
-              <input type="checkbox" v-model="form.is_bestseller" class="accent-stone-900" />
+              <input type="checkbox" v-model="form.is_bestseller" class="accent-primary" />
               <span class="font-bold">Best Seller</span>
             </label>
             <label class="flex items-center space-x-2 cursor-pointer">
-              <input type="checkbox" v-model="form.is_new_arrival" class="accent-stone-900" />
+              <input type="checkbox" v-model="form.is_new_arrival" class="accent-primary" />
               <span class="font-bold">New Arrival</span>
             </label>
             <label class="flex items-center space-x-2 cursor-pointer">
-              <input type="checkbox" v-model="form.status" class="accent-stone-900" />
+              <input type="checkbox" v-model="form.status" class="accent-primary" />
               <span class="font-bold">Active Visibility</span>
             </label>
           </div>
 
           <!-- Actions -->
-          <div class="pt-4 border-t border-stone-200 flex space-x-3">
+          <div class="pt-4 border-t border-border flex space-x-3">
             <button
               type="button"
               @click="showModal = false"
-              class="flex-1 py-3 border border-stone-300 rounded-full font-bold text-stone-700 hover:bg-stone-50"
+              class="flex-1 py-3 border border-border rounded-lg font-bold text-foreground hover:bg-muted"
             >
               Cancel
             </button>
             <button
               type="submit"
-              class="flex-1 py-3 bg-stone-900 text-white rounded-full font-bold hover:bg-black transition shadow-md"
+              class="flex-1 py-3 bg-primary text-primary-foreground rounded-lg font-bold hover:bg-primary/90 transition shadow-md"
             >
               Save Product Formulation
             </button>
