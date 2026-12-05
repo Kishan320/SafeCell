@@ -25,6 +25,12 @@ export default {
             headers: { 'Content-Type': 'multipart/form-data' },
         });
     },
+    uploadImage(formData, onUploadProgress) {
+        return api.post('/admin/uploads', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+            onUploadProgress,
+        });
+    },
     // Categories
     getCategories() {
         return api.get('/admin/categories');

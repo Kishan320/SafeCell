@@ -1,18 +1,18 @@
 <template>
-  <div class="gradient-primary text-primary-foreground text-xs py-2 px-4 transition-all">
+  <div class="bg-[#292323] text-[#FAF2F0] text-xs py-2 px-4 relative transition-all">
     <div class="max-w-7xl mx-auto flex justify-between items-center">
       <!-- Announcement Text -->
       <div class="flex-1 text-center font-medium tracking-wide flex items-center justify-center space-x-2">
-        <span class="inline-block w-2 h-2 rounded-full bg-white/70 animate-pulse"></span>
-        <span>{{ announcement }}</span>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#E8BFC3] animate-pulse"></span>
+        <span class="truncate">{{ announcement }}</span>
       </div>
       <!-- Helpful Links -->
-      <div class="hidden md:flex items-center space-x-4 text-[11px] text-primary-foreground/70">
-        <router-link to="/about" class="hover:text-primary-foreground transition">Our Science</router-link>
-        <span>•</span>
-        <router-link to="/contact" class="hover:text-primary-foreground transition">Consult Skincare Advisor</router-link>
-        <span>•</span>
-        <router-link to="/policies/shipping" class="hover:text-primary-foreground transition">Track Order</router-link>
+      <div class="hidden md:flex items-center space-x-4 text-[11px] text-[#C8B8B8]">
+        <router-link to="/about" class="hover:text-white transition-colors">Our Science</router-link>
+        <span class="text-[#6B5E5E]">•</span>
+        <router-link to="/contact" class="hover:text-white transition-colors">Consult Skincare Advisor</router-link>
+        <span class="text-[#6B5E5E]">•</span>
+        <router-link to="/policies/shipping" class="hover:text-white transition-colors">Track Order</router-link>
       </div>
     </div>
   </div>

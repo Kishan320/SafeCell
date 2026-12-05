@@ -1,5 +1,5 @@
 <template>
-  <div class="fixed bottom-6 right-6 z-50 flex flex-col space-y-2 pointer-events-none">
+  <div class="fixed bottom-6 right-6 z-[60] flex flex-col gap-2.5 max-w-md w-[calc(100vw-3rem)] pointer-events-none" aria-live="polite">
     <transition-group
       enter-active-class="transform ease-out duration-300 transition"
       enter-from-class="translate-y-2 opacity-0 sm:translate-y-0 sm:translate-x-2"
@@ -11,21 +11,21 @@
       <div
         v-for="toast in toastStore.toasts"
         :key="toast.id"
-        class="max-w-md w-full bg-primary text-primary-foreground shadow-xl rounded-xl pointer-events-auto flex items-center p-4 border border-primary/20"
+        class="max-w-md w-full pointer-events-auto flex items-start gap-3 rounded-xl bg-white border border-[#F0E4E2] shadow-lg px-4 py-3.5 text-sm text-[#292323]"
       >
-        <div class="flex-shrink-0 mr-3">
-          <span v-if="toast.type === 'success'" class="w-6 h-6 rounded-full bg-positive-bg text-positive flex items-center justify-center text-sm font-bold">✓</span>
-          <span v-else-if="toast.type === 'error'" class="w-6 h-6 rounded-full bg-danger-bg text-danger flex items-center justify-center text-sm font-bold">✕</span>
-          <span v-else class="w-6 h-6 rounded-full bg-warning-bg text-warning flex items-center justify-center text-sm font-bold">ℹ</span>
-        </div>
-        <div class="flex-1 text-sm font-medium pr-2">
-          {{ toast.message }}
+        <CheckCircle2 v-if="toast.type === 'success'" class="w-5 h-5 text-[#26966F] shrink-0 mt-0.5" />
+        <AlertCircle v-else-if="toast.type === 'error'" class="w-5 h-5 text-[#DC5656] shrink-0 mt-0.5" />
+        <AlertTriangle v-else-if="toast.type === 'warning'" class="w-5 h-5 text-[#C98722] shrink-0 mt-0.5" />
+        <Info v-else class="w-5 h-5 text-[#C77D87] shrink-0 mt-0.5" />
+        <div class="flex-1 min-w-0">
+          <p class="font-medium text-[#292323] leading-snug">{{ toast.message }}</p>
         </div>
         <button
           @click="toastStore.remove(toast.id)"
-          class="text-primary-foreground/60 hover:text-primary-foreground transition text-xs uppercase tracking-wider font-semibold"
+          aria-label="Dismiss notification"
+          class="p-1 text-[#726161] hover:text-[#292323] transition-colors cursor-pointer"
         >
-          ✕
+          <X class="w-4 h-4" />
         </button>
       </div>
     </transition-group>
@@ -34,5 +34,7 @@
 
 <script setup>
 import { useToastStore } from '@/stores/toastStore';
+import { AlertCircle, AlertTriangle, CheckCircle2, Info, X } from 'lucide-vue-next';
+
 const toastStore = useToastStore();
 </script>

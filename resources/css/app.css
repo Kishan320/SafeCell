@@ -1,95 +1,119 @@
 @import "tailwindcss";
 
 /* ============================================================
-   SafeCell Design System — aligned with BillSathi
-   Slate background, blue primary, violet accent, 10px radius
+   SafeCell Design System — Veloura Beauty edition
+   Luxury cosmetics aesthetic: cream background, rose primary,
+   Cormorant Garamond display serif, 12px radius, soft borders
    ============================================================ */
 
 @theme {
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
+  /* Veloura brand palette */
+  --color-brand-primary: #C77D87;
+  --color-brand-primary-dark: #AD626D;
+  --color-brand-hover: #B26772;
+  --color-brand-secondary: #E8BFC3;
+  --color-brand-bg: #FFF9F7;
+  --color-brand-surface: #FFFFFF;
+  --color-brand-subtle: #F9F2F0;
+  --color-brand-tint: #FDF5F3;
+  --color-brand-tint-2: #F5E8E6;
+  --color-brand-text: #292323;
+  --color-brand-text-soft: #3F3636;
+  --color-brand-muted: #726161;
+  --color-brand-faint: #9A8989;
+  --color-brand-border: #F0E4E2;
+  --color-brand-border-soft: #F6ECEA;
+  --color-brand-border-mid: #E4D3CF;
+  --color-brand-border-strong: #E2CBC7;
+  --color-brand-success: #26966F;
+  --color-brand-warning: #C98722;
+  --color-brand-danger: #DC5656;
+
+  /* Mapped aliases — keep existing utility names working on the Veloura palette */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
 
   --color-positive: var(--positive);
   --color-positive-bg: var(--positive-bg);
-
   --color-warning: var(--warning);
   --color-warning-bg: var(--warning-bg);
-
   --color-danger: var(--danger);
   --color-danger-bg: var(--danger-bg);
-
   --color-info: var(--info);
   --color-info-bg: var(--info-bg);
-
   --color-violet: var(--violet);
   --color-violet-bg: var(--violet-bg);
 
-  --radius: 10px;
+  --radius: 12px;
   --border-radius: var(--radius);
   --border-radius-sm: calc(var(--radius) - 4px);
   --border-radius-md: var(--radius);
   --border-radius-lg: calc(var(--radius) + 2px);
   --border-radius-xl: calc(var(--radius) + 6px);
 
-  --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-  --shadow-card-md: 0 4px 12px rgba(0,0,0,0.08);
-  --shadow-card-lg: 0 8px 30px rgba(0,0,0,0.10);
-  --shadow-drawer: -4px 0 40px rgba(0,0,0,0.12);
+  --shadow-card: 0 1px 3px rgba(41, 35, 35, 0.05), 0 1px 2px rgba(41, 35, 35, 0.04);
+  --shadow-card-md: 0 4px 12px rgba(41, 35, 35, 0.07);
+  --shadow-card-lg: 0 8px 30px rgba(41, 35, 35, 0.09);
+  --shadow-drawer: -4px 0 40px rgba(41, 35, 35, 0.10);
 }
 
 @layer base {
   :root {
-    --background: #F8FAFC;
-    --foreground: #0F172A;
-    --primary: #1D4ED8;
+    /* Veloura palette mapped onto the original token names */
+    --background: #FFF9F7;
+    --foreground: #292323;
+    --primary: #C77D87;
     --primary-foreground: #FFFFFF;
-    --secondary: #EFF6FF;
-    --secondary-foreground: #1E40AF;
-    --accent: #7C3AED;
+    --secondary: #F9F2F0;
+    --secondary-foreground: #AD626D;
+    --accent: #AD626D;
     --accent-foreground: #FFFFFF;
-    --muted: #F1F5F9;
-    --muted-foreground: #64748B;
+    --muted: #F9F2F0;
+    --muted-foreground: #726161;
     --card: #FFFFFF;
-    --card-foreground: #0F172A;
-    --border: #E2E8F0;
-    --input: #E2E8F0;
-    --ring: #1D4ED8;
-    --positive: #059669;
-    --positive-bg: #ECFDF5;
-    --warning: #D97706;
-    --warning-bg: #FFFBEB;
-    --danger: #DC2626;
-    --danger-bg: #FEF2F2;
-    --info: #0284C7;
-    --info-bg: #F0F9FF;
-    --violet: #7C3AED;
-    --violet-bg: #F5F3FF;
+    --card-foreground: #292323;
+    --border: #F0E4E2;
+    --input: #F0E4E2;
+    --ring: #C77D87;
+    --positive: #26966F;
+    --positive-bg: #EAF6F1;
+    --warning: #C98722;
+    --warning-bg: #FBF3E4;
+    --danger: #DC5656;
+    --danger-bg: #FCEEEE;
+    --info: #4E7D96;
+    --info-bg: #EEF5F8;
+    --violet: #9C6B8F;
+    --violet-bg: #F7EFF5;
   }
 
   * {
     box-sizing: border-box;
     border-color: var(--border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    scroll-behavior: smooth;
   }
 
   body {
@@ -98,19 +122,31 @@
     font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6, p {
     margin: 0;
   }
 
-  html {
-    scroll-behavior: smooth;
+  /* Veloura signature: serif display headings */
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: var(--primary);
+  }
+
+  ::selection {
+    background-color: rgba(232, 191, 195, 0.5);
+    color: #292323;
   }
 }
 
 /* ============================================================
-   Shared utility classes (from BillSathi)
+   Shared utility classes (Veloura edition)
    ============================================================ */
 
 .font-tabular {
@@ -146,7 +182,7 @@
 }
 
 .skeleton-wave {
-  background: linear-gradient(90deg, var(--muted) 25%, #E8EDF2 50%, var(--muted) 75%);
+  background: linear-gradient(90deg, var(--muted) 25%, #F5E8E6 50%, var(--muted) 75%);
   background-size: 200% 100%;
   animation: skeletonWave 1.5s infinite;
 }
@@ -160,17 +196,17 @@
 }
 
 .card-hover:hover {
-  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  box-shadow: 0 8px 30px rgba(41, 35, 35, 0.08);
   transform: translateY(-1px);
 }
 
 .nav-item-active {
-  background-color: var(--secondary);
-  color: var(--primary);
+  background-color: #F9F2F0;
+  color: #AD626D;
 }
 
 .nav-item-hover:hover {
-  background-color: var(--muted);
+  background-color: #F9F2F0;
 }
 
 .status-active {
@@ -194,8 +230,8 @@
 }
 
 .status-terminated {
-  background-color: #F8FAFC;
-  color: #94A3B8;
+  background-color: #F9F2F0;
+  color: #9A8989;
 }
 
 .status-lead {
@@ -204,11 +240,11 @@
 }
 
 .gradient-primary {
-  background: linear-gradient(135deg, var(--primary) 0%, #1E40AF 100%);
+  background: linear-gradient(135deg, #C77D87 0%, #AD626D 100%);
 }
 
 .gradient-violet {
-  background: linear-gradient(135deg, var(--accent) 0%, #5B21B6 100%);
+  background: linear-gradient(135deg, #AD626D 0%, #8A4E58 100%);
 }
 
 .scrollbar-thin {
@@ -230,14 +266,14 @@
   border-radius: 4px;
 }
 
-/* Legacy SafeCell tokens kept for any remaining references */
+/* Legacy SafeCell tokens remapped to Veloura palette */
 :root {
-  --color-ivory: #F8FAFC;
-  --color-cream: #F1F5F9;
-  --color-blush: #E2E8F0;
-  --color-peach: #E2E8F0;
-  --color-sage: #1D4ED8;
-  --color-charcoal: #0F172A;
+  --color-ivory: #FFF9F7;
+  --color-cream: #F9F2F0;
+  --color-blush: #E8BFC3;
+  --color-peach: #F5E8E6;
+  --color-sage: #26966F;
+  --color-charcoal: #292323;
 }
 
 /* Animations */
@@ -253,7 +289,7 @@
 
 @keyframes pulseHighlight {
   0% { background-color: transparent; }
-  30% { background-color: #FEF9C3; }
+  30% { background-color: #FBF3E4; }
   100% { background-color: transparent; }
 }
 
@@ -265,4 +301,13 @@
 @keyframes skeletonWave {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

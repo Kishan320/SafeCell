@@ -1,96 +1,117 @@
 <template>
     <div class="space-y-6">
         <!-- Header -->
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-                <h1 class="text-2xl font-bold text-foreground">Customer Orders</h1>
-                <p class="text-sm text-muted-foreground">Track shipments, manage statuses, and inspect fulfillment</p>
+                <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#292323] leading-tight">Customer Orders</h1>
+                <p class="text-sm text-[#726161] mt-1">Track shipments, manage statuses, and inspect fulfillment</p>
             </div>
         </div>
 
         <!-- Filters & Search -->
-        <div class="bg-card p-4 rounded-xl border border-border shadow-sm flex flex-col md:flex-row gap-4 items-center justify-between">
-            <div class="flex items-center space-x-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
+        <div class="bg-white p-4 rounded-xl border border-[#F0E4E2] flex flex-col md:flex-row gap-4 md:items-center justify-between">
+            <div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
                 <button
                     v-for="st in ['all', 'pending', 'processing', 'shipped', 'delivered', 'cancelled']"
                     :key="st"
+                    type="button"
                     @click="filterStatus = st; fetchOrders(1)"
-                    :class="filterStatus === st ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-muted'"
-                    class="px-3 py-1.5 rounded-lg text-xs font-medium uppercase tracking-wider capitalize whitespace-nowrap transition-colors"
+                    :class="filterStatus === st ? 'bg-[#292323] text-white border-[#292323]' : 'bg-white text-[#5C4E4E] border-[#E6D6D3] hover:border-[#C77D87] hover:text-[#B26772]'"
+                    class="px-3.5 py-1.5 rounded-lg text-xs font-medium capitalize border whitespace-nowrap transition-colors cursor-pointer"
                 >
                     {{ st }}
                 </button>
             </div>
 
-            <div class="w-full md:w-72 relative">
-                <Search class="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
+            <div class="w-full md:w-72 relative shrink-0">
+                <Search class="w-4 h-4 text-[#8B7B7B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                     v-model="searchQuery"
                     @input="debounceSearch"
                     type="text"
                     placeholder="Search by order # or user..."
-                    class="w-full pl-9 pr-3 py-1.5 text-sm bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-[#E6D6D3] bg-[#FFFDFC] text-[#292323] placeholder-[#9A8989] focus:outline-none focus:border-[#C77D87] focus:ring-2 focus:ring-[#C77D87]/20 transition"
                 />
             </div>
         </div>
 
         <!-- Orders Table Card -->
-        <div class="bg-card rounded-xl shadow-sm border border-border overflow-hidden">
-            <div v-if="loading" class="p-12 text-center">
-                <Loader2 class="w-8 h-8 animate-spin text-primary mx-auto mb-2" />
-                <p class="text-sm text-muted-foreground">Loading orders...</p>
+        <div class="bg-white rounded-xl border border-[#F0E4E2] overflow-hidden">
+            <div v-if="loading" class="p-6 space-y-4">
+                <div class="skeleton-wave h-10 rounded-lg bg-[#F5E8E6]"></div>
+                <div class="divide-y divide-[#F6ECEA]">
+                    <div v-for="n in 6" :key="n" class="flex items-center gap-4 py-4">
+                        <div class="skeleton-wave h-3 rounded bg-[#F5E8E6] w-24"></div>
+                        <div class="flex-1 space-y-2">
+                            <div class="skeleton-wave h-3 rounded bg-[#F5E8E6] w-40"></div>
+                            <div class="skeleton-wave h-2 rounded bg-[#F5E8E6] w-28"></div>
+                        </div>
+                        <div class="skeleton-wave h-3 rounded bg-[#F5E8E6] w-20 hidden md:block"></div>
+                        <div class="skeleton-wave h-3 rounded bg-[#F5E8E6] w-16 hidden md:block"></div>
+                        <div class="skeleton-wave h-5 w-20 rounded-full bg-[#F5E8E6]"></div>
+                        <div class="skeleton-wave h-5 w-24 rounded-full bg-[#F5E8E6]"></div>
+                        <div class="skeleton-wave h-7 w-20 rounded-lg bg-[#F5E8E6]"></div>
+                    </div>
+                </div>
             </div>
 
-            <div v-else-if="orders.length === 0" class="p-12 text-center text-muted-foreground">
-                No orders match your filter criteria.
+            <div v-else-if="orders.length === 0" class="p-6">
+                <div class="flex flex-col items-center justify-center text-center py-14 px-6 rounded-xl border border-dashed border-[#E6D6D3] bg-white">
+                    <div class="w-12 h-12 rounded-full bg-[#F9F2F0] flex items-center justify-center text-[#C77D87] mb-4">
+                        <PackageOpen class="w-6 h-6" />
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-[#292323]">No orders found</h3>
+                    <p class="text-sm text-[#726161] max-w-md mt-2 leading-relaxed">No orders match your filter criteria.</p>
+                </div>
             </div>
 
             <div v-else class="overflow-x-auto">
-                <table class="w-full text-left text-sm text-foreground">
-                    <thead class="bg-muted text-xs uppercase text-muted-foreground font-semibold tracking-wider border-b border-border">
-                        <tr>
-                            <th class="px-6 py-4">Order #</th>
-                            <th class="px-6 py-4">Customer</th>
-                            <th class="px-6 py-4">Date</th>
-                            <th class="px-6 py-4">Items</th>
-                            <th class="px-6 py-4">Total</th>
-                            <th class="px-6 py-4">Payment</th>
-                            <th class="px-6 py-4">Status</th>
-                            <th class="px-6 py-4 text-right">Action</th>
+                <table class="w-full text-left text-sm text-[#292323]">
+                    <thead>
+                        <tr class="border-b border-[#F0E4E2] bg-[#FDF9F8]">
+                            <th class="px-6 py-3 text-[11px] font-medium tracking-wide uppercase text-[#726161] whitespace-nowrap">Order #</th>
+                            <th class="px-6 py-3 text-[11px] font-medium tracking-wide uppercase text-[#726161] whitespace-nowrap">Customer</th>
+                            <th class="px-6 py-3 text-[11px] font-medium tracking-wide uppercase text-[#726161] whitespace-nowrap">Date</th>
+                            <th class="px-6 py-3 text-[11px] font-medium tracking-wide uppercase text-[#726161] whitespace-nowrap">Items</th>
+                            <th class="px-6 py-3 text-[11px] font-medium tracking-wide uppercase text-[#726161] whitespace-nowrap">Total</th>
+                            <th class="px-6 py-3 text-[11px] font-medium tracking-wide uppercase text-[#726161] whitespace-nowrap">Payment</th>
+                            <th class="px-6 py-3 text-[11px] font-medium tracking-wide uppercase text-[#726161] whitespace-nowrap">Status</th>
+                            <th class="px-6 py-3 text-[11px] font-medium tracking-wide uppercase text-[#726161] text-right whitespace-nowrap">Action</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-border">
-                        <tr v-for="order in orders" :key="order.id" class="hover:bg-muted transition-colors">
-                            <td class="px-6 py-4 font-mono font-medium text-foreground">
+                    <tbody class="divide-y divide-[#F6ECEA]">
+                        <tr v-for="order in orders" :key="order.id" class="hover:bg-[#FDF9F8] transition-colors">
+                            <td class="px-6 py-3.5 font-mono text-xs font-semibold text-[#292323]">
                                 {{ order.order_number }}
                             </td>
-                            <td class="px-6 py-4">
-                                <div class="font-medium text-foreground">{{ order.user ? order.user.name : 'Guest User' }}</div>
-                                <div class="text-xs text-muted-foreground">{{ order.user ? order.user.email : '' }}</div>
+                            <td class="px-6 py-3.5">
+                                <div class="font-medium text-[#292323]">{{ order.user ? order.user.name : 'Guest User' }}</div>
+                                <div class="text-xs text-[#726161]">{{ order.user ? order.user.email : '' }}</div>
                             </td>
-                            <td class="px-6 py-4 text-xs text-muted-foreground whitespace-nowrap">
+                            <td class="px-6 py-3.5 text-xs text-[#726161] tabular-nums whitespace-nowrap">
                                 {{ formatDate(order.created_at) }}
                             </td>
-                            <td class="px-6 py-4 text-xs">
+                            <td class="px-6 py-3.5 tabular-nums">
                                 {{ order.items ? order.items.length : 0 }} items
                             </td>
-                            <td class="px-6 py-4 font-medium text-foreground">
+                            <td class="px-6 py-3.5 font-semibold text-[#292323] tabular-nums">
                                 ₹{{ Number(order.total_amount).toFixed(2) }}
                             </td>
-                            <td class="px-6 py-4">
-                                <span :class="paymentClass(order.payment_status)" class="px-2 py-0.5 rounded-full text-xs font-semibold capitalize">
+                            <td class="px-6 py-3.5">
+                                <span :class="paymentClass(order.payment_status)" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium capitalize">
                                     {{ order.payment_status }}
                                 </span>
                             </td>
-                            <td class="px-6 py-4">
-                                <span :class="statusClass(order.order_status)" class="px-2 py-0.5 rounded-full text-xs font-semibold capitalize">
+                            <td class="px-6 py-3.5">
+                                <span :class="statusClass(order.order_status)" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium capitalize">
                                     {{ order.order_status }}
                                 </span>
                             </td>
-                            <td class="px-6 py-4 text-right">
+                            <td class="px-6 py-3.5 text-right">
                                 <button
+                                    type="button"
                                     @click="viewOrder(order.id)"
-                                    class="inline-flex items-center space-x-1 px-3 py-1 bg-muted hover:bg-muted text-foreground rounded-lg text-xs font-medium transition-colors"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#E4D3CF] text-[#292323] rounded-lg text-xs font-medium hover:border-[#C77D87] hover:text-[#B26772] transition-colors cursor-pointer"
                                 >
                                     <Eye class="w-3.5 h-3.5" />
                                     <span>Details</span>
@@ -102,57 +123,67 @@
             </div>
 
             <!-- Pagination -->
-            <div v-if="pagination.last_page > 1" class="p-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
-                <span>Page {{ pagination.current_page }} of {{ pagination.last_page }}</span>
-                <div class="flex space-x-2">
+            <div v-if="pagination.last_page > 1" class="px-4 py-4 border-t border-[#F0E4E2] flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-xs text-[#726161] tabular-nums">Page {{ pagination.current_page }} of {{ pagination.last_page }}</span>
+                <div class="flex items-center gap-1.5">
                     <button
+                        type="button"
                         :disabled="pagination.current_page <= 1"
                         @click="fetchOrders(pagination.current_page - 1)"
-                        class="px-3 py-1 border border-border rounded-lg hover:bg-muted disabled:opacity-50"
+                        class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#E6D6D3] bg-white text-[#292323] hover:border-[#C77D87] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                     >
+                        <ChevronLeft class="w-3.5 h-3.5" />
                         Previous
                     </button>
                     <button
+                        type="button"
                         :disabled="pagination.current_page >= pagination.last_page"
                         @click="fetchOrders(pagination.current_page + 1)"
-                        class="px-3 py-1 border border-border rounded-lg hover:bg-muted disabled:opacity-50"
+                        class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#E6D6D3] bg-white text-[#292323] hover:border-[#C77D87] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                     >
                         Next
+                        <ChevronRight class="w-3.5 h-3.5" />
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- Order Detail Modal -->
-        <div v-if="selectedOrder" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-            <div class="bg-card rounded-xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-border animate-fadeIn">
+        <div v-if="selectedOrder" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+            <div class="fixed inset-0 bg-[#292323]/40 backdrop-blur-sm" @click="selectedOrder = null"></div>
+            <div class="relative z-10 bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-[#F0E4E2] animate-fadeIn">
                 <!-- Modal Header -->
-                <div class="p-6 border-b border-border flex items-center justify-between shrink-0">
+                <div class="px-6 py-4 border-b border-[#F0E4E2] flex items-start justify-between gap-4 shrink-0">
                     <div>
-                        <div class="flex items-center space-x-3">
-                            <h3 class="text-xl font-bold text-foreground">
+                        <div class="flex items-center gap-3">
+                            <h3 class="font-serif text-2xl font-semibold text-[#292323] leading-tight">
                                 Order #{{ selectedOrder.order_number }}
                             </h3>
-                            <span :class="statusClass(selectedOrder.order_status)" class="px-2 py-0.5 rounded-full text-xs font-semibold capitalize">
+                            <span :class="statusClass(selectedOrder.order_status)" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium capitalize">
                                 {{ selectedOrder.order_status }}
                             </span>
                         </div>
-                        <p class="text-xs text-muted-foreground mt-0.5">Placed on {{ formatDate(selectedOrder.created_at) }}</p>
+                        <p class="text-xs text-[#726161] mt-1 tabular-nums">Placed on {{ formatDate(selectedOrder.created_at) }}</p>
                     </div>
-                    <button @click="selectedOrder = null" class="text-muted-foreground hover:text-foreground p-1">
+                    <button
+                        type="button"
+                        aria-label="Close modal"
+                        @click="selectedOrder = null"
+                        class="p-2 -mr-2 rounded-lg text-[#726161] hover:text-[#292323] hover:bg-[#F9F2F0] transition-colors cursor-pointer"
+                    >
                         <X class="w-5 h-5" />
                     </button>
                 </div>
 
                 <!-- Modal Body (Scrollable) -->
-                <div class="p-6 overflow-y-auto space-y-6 flex-1 text-sm">
+                <div class="px-6 py-5 overflow-y-auto space-y-5 flex-1">
                     <!-- Status Update Bar -->
-                    <div class="bg-muted p-4 rounded-xl border border-border flex flex-col sm:flex-row items-center justify-between gap-4">
-                        <div class="flex items-center space-x-3 w-full sm:w-auto">
-                            <label class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Update Status:</label>
+                    <div class="bg-[#FDF5F3] p-4 rounded-xl border border-[#E8BFC3] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 w-full sm:w-auto">
+                            <label class="text-[11px] font-medium tracking-wide uppercase text-[#726161] whitespace-nowrap">Update Status</label>
                             <select
                                 v-model="statusUpdateForm.order_status"
-                                class="px-3 py-1.5 text-xs font-medium border border-border rounded-lg bg-card text-foreground outline-none focus:ring-2 focus:ring-primary/30"
+                                class="px-3 py-1.5 text-xs font-medium border border-[#E6D6D3] rounded-lg bg-white text-[#292323] outline-none focus:border-[#C77D87] focus:ring-2 focus:ring-[#C77D87]/20 transition cursor-pointer"
                             >
                                 <option value="pending">Pending</option>
                                 <option value="processing">Processing</option>
@@ -161,10 +192,10 @@
                                 <option value="cancelled">Cancelled</option>
                             </select>
                         </div>
-                        <div class="flex items-center space-x-3 w-full sm:w-auto justify-end">
+                        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
                             <select
                                 v-model="statusUpdateForm.payment_status"
-                                class="px-3 py-1.5 text-xs font-medium border border-border rounded-lg bg-card text-foreground outline-none focus:ring-2 focus:ring-primary/30"
+                                class="px-3 py-1.5 text-xs font-medium border border-[#E6D6D3] rounded-lg bg-white text-[#292323] outline-none focus:border-[#C77D87] focus:ring-2 focus:ring-[#C77D87]/20 transition cursor-pointer"
                             >
                                 <option value="pending">Payment: Pending</option>
                                 <option value="paid">Payment: Paid</option>
@@ -172,9 +203,10 @@
                                 <option value="refunded">Payment: Refunded</option>
                             </select>
                             <button
+                                type="button"
                                 @click="saveStatus"
                                 :disabled="updatingStatus"
-                                class="px-4 py-1.5 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-medium rounded-lg transition-colors flex items-center space-x-1"
+                                class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[#C77D87] hover:bg-[#B26772] text-white text-xs font-medium rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 <Loader2 v-if="updatingStatus" class="w-3.5 h-3.5 animate-spin" />
                                 <span>Save</span>
@@ -184,40 +216,40 @@
 
                     <!-- Customer & Shipping Addresses -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="p-4 rounded-xl border border-border">
-                            <h4 class="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">Customer Info</h4>
-                            <p class="font-medium text-foreground">{{ selectedOrder.user ? selectedOrder.user.name : 'Guest' }}</p>
-                            <p class="text-xs text-muted-foreground">{{ selectedOrder.user ? selectedOrder.user.email : '' }}</p>
-                            <p class="text-xs text-muted-foreground">{{ selectedOrder.user ? selectedOrder.user.phone : '' }}</p>
+                        <div class="p-4 rounded-xl bg-[#FFF9F7] border border-[#F0E4E2] space-y-1">
+                            <h4 class="text-[11px] font-medium tracking-wide uppercase text-[#726161] mb-2">Customer Info</h4>
+                            <p class="font-semibold text-sm text-[#292323]">{{ selectedOrder.user ? selectedOrder.user.name : 'Guest' }}</p>
+                            <p class="text-xs text-[#726161]">{{ selectedOrder.user ? selectedOrder.user.email : '' }}</p>
+                            <p class="text-xs text-[#726161] tabular-nums">{{ selectedOrder.user ? selectedOrder.user.phone : '' }}</p>
                         </div>
-                        <div class="p-4 rounded-xl border border-border">
-                            <h4 class="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">Shipping Address</h4>
-                            <div v-if="shippingAddress">
-                                <p class="font-medium text-foreground">{{ shippingAddress.name }} ({{ shippingAddress.phone }})</p>
-                                <p class="text-xs text-foreground">{{ shippingAddress.address_line1 }}</p>
-                                <p v-if="shippingAddress.address_line2" class="text-xs text-foreground">{{ shippingAddress.address_line2 }}</p>
-                                <p class="text-xs text-foreground">{{ shippingAddress.city }}, {{ shippingAddress.state }} - {{ shippingAddress.postal_code }}</p>
+                        <div class="p-4 rounded-xl bg-[#FFF9F7] border border-[#F0E4E2]">
+                            <h4 class="text-[11px] font-medium tracking-wide uppercase text-[#726161] mb-2">Shipping Address</h4>
+                            <div v-if="shippingAddress" class="text-xs space-y-0.5">
+                                <p class="font-semibold text-[#292323]">{{ shippingAddress.name }} ({{ shippingAddress.phone }})</p>
+                                <p class="text-[#3F3636]">{{ shippingAddress.address_line1 }}</p>
+                                <p v-if="shippingAddress.address_line2" class="text-[#3F3636]">{{ shippingAddress.address_line2 }}</p>
+                                <p class="text-[#3F3636]">{{ shippingAddress.city }}, {{ shippingAddress.state }} - {{ shippingAddress.postal_code }}</p>
                             </div>
-                            <p v-else class="text-xs text-muted-foreground">No address recorded</p>
+                            <p v-else class="text-xs text-[#726161]">No address recorded</p>
                         </div>
                     </div>
 
                     <!-- Order Items -->
                     <div>
-                        <h4 class="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">Line Items</h4>
-                        <div class="border border-border rounded-xl overflow-hidden divide-y divide-border">
-                            <div v-for="item in selectedOrder.items" :key="item.id" class="p-3 flex items-center justify-between">
-                                <div class="flex items-center space-x-3">
-                                    <div class="w-12 h-12 rounded-lg bg-muted border border-border overflow-hidden shrink-0">
+                        <h4 class="text-[11px] font-medium tracking-wide uppercase text-[#726161] mb-3">Line Items</h4>
+                        <div class="border border-[#F0E4E2] rounded-xl overflow-hidden divide-y divide-[#F6ECEA]">
+                            <div v-for="item in selectedOrder.items" :key="item.id" class="p-3 flex items-center justify-between gap-3 hover:bg-[#FDF9F8] transition-colors">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-11 h-11 rounded-lg bg-[#F9F2F0] border border-[#F0E4E2] overflow-hidden shrink-0 flex items-center justify-center">
                                         <img v-if="item.product && item.product.thumbnail" :src="item.product.thumbnail" class="w-full h-full object-cover" />
-                                        <span v-else class="text-xs p-1">🧴</span>
+                                        <span v-else class="text-base p-1">🧴</span>
                                     </div>
-                                    <div>
-                                        <p class="font-medium text-foreground text-xs">{{ item.product_name }}</p>
-                                        <p class="text-[11px] text-muted-foreground">Qty: {{ item.quantity }} × ₹{{ Number(item.unit_price).toFixed(2) }}</p>
+                                    <div class="min-w-0">
+                                        <p class="font-medium text-[#292323] text-sm truncate">{{ item.product_name }}</p>
+                                        <p class="text-xs text-[#726161] tabular-nums">Qty: {{ item.quantity }} × ₹{{ Number(item.unit_price).toFixed(2) }}</p>
                                     </div>
                                 </div>
-                                <span class="font-medium text-foreground text-xs">
+                                <span class="font-semibold text-[#292323] text-sm tabular-nums shrink-0">
                                     ₹{{ Number(item.subtotal).toFixed(2) }}
                                 </span>
                             </div>
@@ -225,20 +257,20 @@
                     </div>
 
                     <!-- Financial Summary -->
-                    <div class="bg-muted/60 p-4 rounded-xl border border-border space-y-1.5 text-xs text-foreground">
+                    <div class="bg-[#FFF9F7] p-4 rounded-xl border border-[#F0E4E2] space-y-1.5 text-sm text-[#292323] tabular-nums">
                         <div class="flex justify-between">
-                            <span>Subtotal</span>
+                            <span class="text-[#726161]">Subtotal</span>
                             <span>₹{{ Number(selectedOrder.subtotal).toFixed(2) }}</span>
                         </div>
-                        <div v-if="Number(selectedOrder.discount_amount) > 0" class="flex justify-between text-positive">
+                        <div v-if="Number(selectedOrder.discount_amount) > 0" class="flex justify-between text-[#26966F]">
                             <span>Discount ({{ selectedOrder.coupon_code || 'Promo' }})</span>
                             <span>-₹{{ Number(selectedOrder.discount_amount).toFixed(2) }}</span>
                         </div>
                         <div class="flex justify-between">
-                            <span>Shipping</span>
+                            <span class="text-[#726161]">Shipping</span>
                             <span>₹{{ Number(selectedOrder.shipping_amount).toFixed(2) }}</span>
                         </div>
-                        <div class="flex justify-between font-bold text-sm text-foreground pt-2 border-t border-border">
+                        <div class="flex justify-between font-semibold text-base text-[#292323] pt-2 border-t border-[#F0E4E2]">
                             <span>Total Amount</span>
                             <span>₹{{ Number(selectedOrder.total_amount).toFixed(2) }}</span>
                         </div>
@@ -246,14 +278,14 @@
 
                     <!-- Status History Timeline -->
                     <div v-if="selectedOrder.status_histories && selectedOrder.status_histories.length > 0">
-                        <h4 class="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">Status Timeline</h4>
+                        <h4 class="text-[11px] font-medium tracking-wide uppercase text-[#726161] mb-3">Status Timeline</h4>
                         <div class="space-y-3">
-                            <div v-for="hist in selectedOrder.status_histories" :key="hist.id" class="flex items-start space-x-3 text-xs">
-                                <div class="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0"></div>
+                            <div v-for="hist in selectedOrder.status_histories" :key="hist.id" class="flex items-start gap-3 text-sm">
+                                <div class="w-2 h-2 rounded-full bg-[#C77D87] mt-1.5 shrink-0"></div>
                                 <div>
-                                    <span class="font-semibold uppercase tracking-wider capitalize text-foreground">{{ hist.status }}</span>
-                                    <span class="text-muted-foreground ml-2">{{ formatDate(hist.created_at) }}</span>
-                                    <p class="text-muted-foreground mt-0.5">{{ hist.comment }}</p>
+                                    <span class="font-semibold capitalize text-[#292323]">{{ hist.status }}</span>
+                                    <span class="text-[#726161] ml-2 text-xs tabular-nums">{{ formatDate(hist.created_at) }}</span>
+                                    <p class="text-[#726161] mt-0.5 text-xs">{{ hist.comment }}</p>
                                 </div>
                             </div>
                         </div>
@@ -261,10 +293,11 @@
                 </div>
 
                 <!-- Modal Footer -->
-                <div class="p-4 border-t border-border flex justify-end shrink-0">
+                <div class="px-6 py-4 border-t border-[#F0E4E2] bg-[#FFF9F7] flex justify-end shrink-0">
                     <button
+                        type="button"
                         @click="selectedOrder = null"
-                        class="px-5 py-2 bg-muted hover:bg-muted text-foreground text-xs font-medium rounded-lg transition-colors"
+                        class="px-5 py-2.5 bg-white border border-[#E4D3CF] text-[#292323] text-sm font-medium rounded-lg hover:border-[#C77D87] hover:text-[#B26772] transition-colors cursor-pointer"
                     >
                         Close
                     </button>
@@ -278,7 +311,7 @@
 import { ref, computed, onMounted } from 'vue';
 import adminService from '@/services/adminService';
 import { useToastStore } from '@/stores/toastStore';
-import { Search, Eye, X, Loader2 } from '@lucide/vue';
+import { ChevronLeft, ChevronRight, Eye, Loader2, PackageOpen, Search, X } from 'lucide-vue-next';
 
 const toast = useToastStore();
 const orders = ref([]);
@@ -315,10 +348,10 @@ async function fetchOrders(page = 1) {
         }
 
         const res = await adminService.getOrders(params);
-        orders.value = res.data.data.data;
+        orders.value = res.data.data;
         pagination.value = {
-            current_page: res.data.data.current_page,
-            last_page: res.data.data.last_page,
+            current_page: res.data.current_page,
+            last_page: res.data.last_page,
         };
     } catch (err) {
         toast.error('Failed to load orders');
@@ -330,7 +363,7 @@ async function fetchOrders(page = 1) {
 async function viewOrder(id) {
     try {
         const res = await adminService.getOrder(id);
-        selectedOrder.value = res.data.data;
+        selectedOrder.value = res.data;
         statusUpdateForm.value = {
             order_status: selectedOrder.value.order_status,
             payment_status: selectedOrder.value.payment_status,
@@ -375,28 +408,28 @@ function formatDate(iso) {
 function statusClass(st) {
     switch (st) {
         case 'delivered':
-            return 'bg-positive-bg text-positive';
+            return 'bg-[#EAF6F1] text-[#26966F]';
         case 'shipped':
-            return 'bg-info-bg text-info';
+            return 'bg-[#EEF5F8] text-[#4E7D96]';
         case 'processing':
-            return 'bg-warning-bg text-warning';
+            return 'bg-[#FBF3E4] text-[#C98722]';
         case 'cancelled':
-            return 'bg-danger-bg text-danger';
+            return 'bg-[#FCEEEE] text-[#DC5656]';
         default:
-            return 'bg-muted text-muted-foreground';
+            return 'bg-[#F9F2F0] text-[#726161]';
     }
 }
 
 function paymentClass(st) {
     switch (st) {
         case 'paid':
-            return 'bg-positive-bg text-positive';
+            return 'bg-[#EAF6F1] text-[#26966F]';
         case 'failed':
-            return 'bg-danger-bg text-danger';
+            return 'bg-[#FCEEEE] text-[#DC5656]';
         case 'refunded':
-            return 'bg-violet-bg text-violet';
+            return 'bg-[#FDF5F3] text-[#AD626D]';
         default:
-            return 'bg-warning-bg text-warning';
+            return 'bg-[#FBF3E4] text-[#C98722]';
     }
 }
 

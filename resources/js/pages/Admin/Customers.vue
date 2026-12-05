@@ -1,83 +1,106 @@
 <template>
     <div class="space-y-6">
         <!-- Header -->
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-                <h1 class="text-2xl font-bold text-foreground">Registered Customers</h1>
-                <p class="text-sm text-muted-foreground">Manage buyer accounts, review activity and manage access</p>
+                <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#292323] leading-tight">Registered Customers</h1>
+                <p class="text-sm text-[#726161] mt-1">Manage buyer accounts, review activity and manage access</p>
             </div>
-            <div class="w-full sm:w-72 relative">
-                <Search class="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
+            <div class="w-full sm:w-72 relative shrink-0">
+                <Search class="w-4 h-4 text-[#8B7B7B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                     v-model="searchQuery"
                     @input="debounceSearch"
                     type="text"
                     placeholder="Search customer name, email, phone..."
-                    class="w-full pl-9 pr-3 py-2 text-sm bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-[#E6D6D3] bg-[#FFFDFC] text-[#292323] placeholder-[#9A8989] focus:outline-none focus:border-[#C77D87] focus:ring-2 focus:ring-[#C77D87]/20 transition"
                 />
             </div>
         </div>
 
         <!-- Customers Table Card -->
-        <div class="bg-card rounded-xl shadow-sm border border-border overflow-hidden">
-            <div v-if="loading" class="p-12 text-center">
-                <Loader2 class="w-8 h-8 animate-spin text-primary mx-auto mb-2" />
-                <p class="text-sm text-muted-foreground">Loading customers...</p>
+        <div class="bg-white rounded-xl border border-[#F0E4E2] overflow-hidden">
+            <div v-if="loading" class="p-6 space-y-4">
+                <div class="skeleton-wave h-10 rounded-lg bg-[#F5E8E6]"></div>
+                <div class="divide-y divide-[#F6ECEA]">
+                    <div v-for="n in 6" :key="n" class="flex items-center gap-4 py-4">
+                        <div class="skeleton-wave h-9 w-9 rounded-full bg-[#F5E8E6] shrink-0"></div>
+                        <div class="flex-1 space-y-2">
+                            <div class="skeleton-wave h-3 rounded bg-[#F5E8E6] w-40"></div>
+                            <div class="skeleton-wave h-2 rounded bg-[#F5E8E6] w-56"></div>
+                        </div>
+                        <div class="skeleton-wave h-5 w-20 rounded-full bg-[#F5E8E6] hidden md:block"></div>
+                        <div class="skeleton-wave h-3 rounded bg-[#F5E8E6] w-20 hidden md:block"></div>
+                        <div class="skeleton-wave h-5 w-16 rounded-full bg-[#F5E8E6]"></div>
+                        <div class="skeleton-wave h-7 w-24 rounded-lg bg-[#F5E8E6]"></div>
+                    </div>
+                </div>
             </div>
 
-            <div v-else-if="customers.length === 0" class="p-12 text-center text-muted-foreground">
-                No customer accounts found.
+            <div v-else-if="customers.length === 0" class="p-6">
+                <div class="flex flex-col items-center justify-center text-center py-14 px-6 rounded-xl border border-dashed border-[#E6D6D3] bg-white">
+                    <div class="w-12 h-12 rounded-full bg-[#F9F2F0] flex items-center justify-center text-[#C77D87] mb-4">
+                        <Users class="w-6 h-6" />
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-[#292323]">No customers found</h3>
+                    <p class="text-sm text-[#726161] max-w-md mt-2 leading-relaxed">No customer accounts match your search.</p>
+                </div>
             </div>
 
             <div v-else class="overflow-x-auto">
-                <table class="w-full text-left text-sm text-foreground">
-                    <thead class="bg-muted text-xs uppercase text-muted-foreground font-semibold tracking-wider border-b border-border">
-                        <tr>
-                            <th class="px-6 py-4">Customer</th>
-                            <th class="px-6 py-4">Phone</th>
-                            <th class="px-6 py-4">Orders</th>
-                            <th class="px-6 py-4">Joined Date</th>
-                            <th class="px-6 py-4">Status</th>
-                            <th class="px-6 py-4 text-right">Actions</th>
+                <table class="w-full text-left text-sm text-[#292323]">
+                    <thead>
+                        <tr class="border-b border-[#F0E4E2] bg-[#FDF9F8]">
+                            <th class="px-6 py-3 text-[11px] font-medium tracking-wide uppercase text-[#726161] whitespace-nowrap">Customer</th>
+                            <th class="px-6 py-3 text-[11px] font-medium tracking-wide uppercase text-[#726161] whitespace-nowrap">Phone</th>
+                            <th class="px-6 py-3 text-[11px] font-medium tracking-wide uppercase text-[#726161] whitespace-nowrap">Orders</th>
+                            <th class="px-6 py-3 text-[11px] font-medium tracking-wide uppercase text-[#726161] whitespace-nowrap">Joined Date</th>
+                            <th class="px-6 py-3 text-[11px] font-medium tracking-wide uppercase text-[#726161] whitespace-nowrap">Status</th>
+                            <th class="px-6 py-3 text-[11px] font-medium tracking-wide uppercase text-[#726161] text-right whitespace-nowrap">Actions</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-border">
-                        <tr v-for="user in customers" :key="user.id" class="hover:bg-muted transition-colors">
-                            <td class="px-6 py-4">
-                                <div class="flex items-center space-x-3">
-                                    <div class="w-9 h-9 rounded-full bg-secondary text-secondary-foreground font-bold flex items-center justify-center shrink-0">
+                    <tbody class="divide-y divide-[#F6ECEA]">
+                        <tr v-for="user in customers" :key="user.id" class="hover:bg-[#FDF9F8] transition-colors">
+                            <td class="px-6 py-3.5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-full bg-[#292323] text-white text-xs font-semibold flex items-center justify-center shrink-0">
                                         {{ user.name.charAt(0).toUpperCase() }}
                                     </div>
                                     <div>
-                                        <p class="font-medium text-foreground">{{ user.name }}</p>
-                                        <p class="text-xs text-muted-foreground">{{ user.email }}</p>
+                                        <p class="font-medium text-[#292323]">{{ user.name }}</p>
+                                        <p class="text-xs text-[#726161]">{{ user.email }}</p>
                                     </div>
                                 </div>
                             </td>
-                            <td class="px-6 py-4 text-xs font-mono">
+                            <td class="px-6 py-3.5 font-mono text-xs tabular-nums text-[#3F3636]">
                                 {{ user.phone || '—' }}
                             </td>
-                            <td class="px-6 py-4">
-                                <span class="px-2.5 py-1 bg-muted text-foreground rounded-full text-xs font-semibold">
+                            <td class="px-6 py-3.5">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium tabular-nums bg-[#FDF5F3] text-[#AD626D]">
                                     {{ user.orders_count ?? 0 }} orders
                                 </span>
                             </td>
-                            <td class="px-6 py-4 text-xs text-muted-foreground">
+                            <td class="px-6 py-3.5 text-xs text-[#726161] tabular-nums whitespace-nowrap">
                                 {{ formatDate(user.created_at) }}
                             </td>
-                            <td class="px-6 py-4">
-                                <span :class="user.status === 'active' ? 'bg-positive-bg text-positive' : 'bg-danger-bg text-danger'" class="px-2 py-0.5 rounded-full text-xs font-semibold capitalize">
+                            <td class="px-6 py-3.5">
+                                <span :class="user.status === 'active' ? 'bg-[#EAF6F1] text-[#26966F]' : 'bg-[#FCEEEE] text-[#DC5656]'" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium capitalize">
                                     {{ user.status }}
                                 </span>
                             </td>
-                            <td class="px-6 py-4 text-right space-x-2">
-                                <button
-                                    @click="toggleStatus(user)"
-                                    :class="user.status === 'active' ? 'text-warning hover:bg-warning-bg' : 'text-positive hover:bg-positive-bg'"
-                                    class="px-2.5 py-1 rounded-lg text-xs font-medium border border-current transition-colors"
-                                >
-                                    {{ user.status === 'active' ? 'Deactivate' : 'Activate' }}
-                                </button>
+                            <td class="px-6 py-3.5 text-right">
+                                <div class="inline-flex items-center justify-end">
+                                    <button
+                                        type="button"
+                                        @click="toggleStatus(user)"
+                                        :class="user.status === 'active'
+                                            ? 'bg-white text-[#C98722] border-[#E6D6D3] hover:border-[#C98722]'
+                                            : 'bg-white text-[#26966F] border-[#E6D6D3] hover:border-[#26966F]'"
+                                        class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer"
+                                    >
+                                        {{ user.status === 'active' ? 'Deactivate' : 'Activate' }}
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     </tbody>
@@ -85,22 +108,26 @@
             </div>
 
             <!-- Pagination -->
-            <div v-if="pagination.last_page > 1" class="p-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
-                <span>Page {{ pagination.current_page }} of {{ pagination.last_page }}</span>
-                <div class="flex space-x-2">
+            <div v-if="pagination.last_page > 1" class="px-4 py-4 border-t border-[#F0E4E2] flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-xs text-[#726161] tabular-nums">Page {{ pagination.current_page }} of {{ pagination.last_page }}</span>
+                <div class="flex items-center gap-1.5">
                     <button
+                        type="button"
                         :disabled="pagination.current_page <= 1"
                         @click="fetchCustomers(pagination.current_page - 1)"
-                        class="px-3 py-1 border border-border rounded-lg hover:bg-muted disabled:opacity-50"
+                        class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#E6D6D3] bg-white text-[#292323] hover:border-[#C77D87] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                     >
+                        <ChevronLeft class="w-3.5 h-3.5" />
                         Previous
                     </button>
                     <button
+                        type="button"
                         :disabled="pagination.current_page >= pagination.last_page"
                         @click="fetchCustomers(pagination.current_page + 1)"
-                        class="px-3 py-1 border border-border rounded-lg hover:bg-muted disabled:opacity-50"
+                        class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#E6D6D3] bg-white text-[#292323] hover:border-[#C77D87] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                     >
                         Next
+                        <ChevronRight class="w-3.5 h-3.5" />
                     </button>
                 </div>
             </div>
@@ -112,7 +139,7 @@
 import { ref, onMounted } from 'vue';
 import adminService from '@/services/adminService';
 import { useToastStore } from '@/stores/toastStore';
-import { Search, Loader2 } from '@lucide/vue';
+import { ChevronLeft, ChevronRight, Search, Users } from 'lucide-vue-next';
 
 const toast = useToastStore();
 const customers = ref([]);
@@ -136,10 +163,10 @@ async function fetchCustomers(page = 1) {
             params.search = searchQuery.value.trim();
         }
         const res = await adminService.getCustomers(params);
-        customers.value = res.data.data.data;
+        customers.value = res.data.data;
         pagination.value = {
-            current_page: res.data.data.current_page,
-            last_page: res.data.data.last_page,
+            current_page: res.data.current_page,
+            last_page: res.data.last_page,
         };
     } catch (err) {
         toast.error('Failed to load customers');

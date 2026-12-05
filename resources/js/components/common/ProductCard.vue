@@ -1,13 +1,13 @@
 <template>
-  <div class="group relative bg-card border border-border rounded-xl shadow-sm card-hover p-4 transition-all duration-300 hover:shadow-xl flex flex-col justify-between">
-
-    <!-- Top Badges & Wishlist -->
-    <div class="relative w-full aspect-square bg-muted rounded-lg overflow-hidden mb-4 flex items-center justify-center">
-      
+  <article
+    class="group bg-white rounded-xl border border-[#F0E4E2] overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md flex flex-col"
+  >
+    <!-- Image area -->
+    <div class="relative w-full aspect-square bg-[#F9F2F0] overflow-hidden">
       <!-- Discount Badge -->
       <span
         v-if="product.discount_percentage > 0"
-        class="absolute top-2.5 left-2.5 z-10 bg-secondary text-secondary-foreground text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-full uppercase shadow-sm"
+        class="absolute top-3 left-3 z-10 bg-white/92 backdrop-blur-sm text-[#292323] text-[11px] font-medium px-2 py-0.5 rounded tabular-nums"
       >
         {{ product.discount_percentage }}% OFF
       </span>
@@ -15,76 +15,73 @@
       <!-- New / Best Seller Badge -->
       <span
         v-else-if="product.is_bestseller"
-        class="absolute top-2.5 left-2.5 z-10 bg-primary text-primary-foreground text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-full uppercase shadow-sm"
+        class="absolute top-3 left-3 z-10 bg-white/92 backdrop-blur-sm text-[#292323] text-[11px] font-medium px-2 py-0.5 rounded"
       >
         Best Seller
       </span>
 
-      <!-- Wishlist Heart Button -->
-      <button
-        @click.stop="toggleWishlist"
-        class="absolute top-2.5 right-2.5 z-10 p-2 rounded-full bg-card/90 backdrop-blur-sm shadow hover:scale-110 transition-transform"
-        :title="inWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'"
-      >
-        <svg
-          class="w-4 h-4 transition-colors"
-          :class="inWishlist ? 'text-danger fill-current' : 'text-muted-foreground hover:text-foreground'"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
+      <!-- Hover action buttons (wishlist heart + quick view) -->
+      <div class="absolute top-3 right-3 z-10 flex flex-col gap-1.5">
+        <button
+          type="button"
+          @click.stop="toggleWishlist"
+          class="w-8 h-8 rounded-full bg-white/92 backdrop-blur-sm flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+          :class="inWishlist ? 'text-[#C77D87]' : 'text-[#292323] hover:text-[#C77D87]'"
+          :title="inWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'"
+          :aria-label="inWishlist ? 'Remove from wishlist' : 'Add to wishlist'"
         >
-          <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-        </svg>
-      </button>
+          <Heart class="w-4 h-4" :class="inWishlist ? 'fill-[#C77D87] text-[#C77D87]' : ''" />
+        </button>
+        <button
+          type="button"
+          @click="$emit('quick-view', product)"
+          aria-label="Quick view product"
+          class="w-8 h-8 rounded-full bg-white/92 backdrop-blur-sm flex items-center justify-center text-[#292323] hover:text-[#C77D87] shadow-xs transition-colors cursor-pointer opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+        >
+          <Eye class="w-4 h-4" />
+        </button>
+      </div>
 
       <!-- Product Image with Link -->
-      <router-link :to="`/product/${product.slug}`" class="w-full h-full flex items-center justify-center p-3">
+      <router-link :to="`/product/${product.slug}`" class="block w-full h-full p-4">
         <img
           :src="product.thumbnail || '/storage/def.png'"
           :alt="product.name"
-          class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500"
+          class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
           @error="$event.target.src = '/storage/def.png'"
         />
       </router-link>
-
-      <!-- Quick View Hover Button -->
-      <button
-        @click="$emit('quick-view', product)"
-        class="absolute bottom-3 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-card/95 text-foreground text-xs font-semibold px-4 py-2 rounded-lg shadow-lg hover:bg-primary hover:text-primary-foreground whitespace-nowrap"
-      >
-        Quick View
-      </button>
     </div>
 
     <!-- Product Info Details -->
-    <div class="flex flex-col flex-1">
-      <div class="flex items-center justify-between text-[11px] text-muted-foreground mb-1">
-        <span class="uppercase tracking-wider font-medium truncate max-w-[120px]">{{ product.brand?.name || 'SafeCell' }}</span>
-        <span v-if="product.unit" class="text-muted-foreground font-medium">{{ product.unit }}</span>
+    <div class="flex flex-col flex-1 p-4 sm:p-5">
+      <div class="flex items-center gap-1.5 text-[11px] text-[#726161]">
+        <span class="font-medium tracking-wide uppercase truncate max-w-[120px]">{{ product.brand?.name || 'SafeCell' }}</span>
+        <span v-if="product.unit" aria-hidden="true">·</span>
+        <span v-if="product.unit" class="font-medium tabular-nums">{{ product.unit }}</span>
       </div>
 
-      <router-link :to="`/product/${product.slug}`" class="block">
-        <h3 class="text-sm sm:text-base font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug min-h-[2.5rem]">
+      <router-link :to="`/product/${product.slug}`" class="block mt-1.5">
+        <h3 class="font-serif text-lg font-semibold text-[#292323] leading-snug group-hover:text-[#B26772] transition-colors line-clamp-2 min-h-[3.5rem]">
           {{ product.name }}
         </h3>
       </router-link>
 
       <!-- Rating -->
-      <div class="mt-2 mb-3">
+      <div class="mt-2">
         <RatingStars :rating="product.rating || 5.0" :count="product.reviews_count || 0" />
       </div>
 
       <!-- Pricing & Add to Cart -->
-      <div class="mt-auto pt-2 border-t border-border flex items-center justify-between">
-        <div class="flex items-baseline space-x-1.5">
-          <span class="text-base sm:text-lg font-bold text-foreground">
+      <div class="mt-auto pt-3 border-t border-[#F6ECEA] flex items-center justify-between gap-3">
+        <div class="flex items-baseline gap-2 tabular-nums min-w-0">
+          <span class="text-base font-semibold text-[#292323] truncate">
             {{ product.formatted_final_price || ('₹' + Number(product.price).toFixed(2)) }}
           </span>
           <span
             v-if="product.discount > 0"
-            class="text-xs text-muted-foreground line-through font-normal"
+            class="text-xs text-[#9A8989] line-through font-normal shrink-0"
           >
             {{ product.formatted_price }}
           </span>
@@ -93,21 +90,20 @@
         <button
           @click="addToBag"
           :disabled="adding || product.stock <= 0"
-          class="p-2 sm:px-3 sm:py-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors disabled:bg-muted disabled:text-muted-foreground disabled:cursor-not-allowed flex items-center space-x-1 text-xs font-semibold"
+          class="inline-flex items-center justify-center gap-1.5 p-2 sm:px-3.5 sm:py-2 rounded-lg text-xs font-medium bg-[#292323] text-white hover:bg-[#C77D87] disabled:bg-[#D4C7C4] disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           :title="product.stock <= 0 ? 'Out of Stock' : 'Add to Bag'"
         >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-          </svg>
+          <ShoppingBag class="w-3.5 h-3.5" />
           <span class="hidden sm:inline">{{ adding ? '...' : (product.stock <= 0 ? 'Sold Out' : 'Add') }}</span>
         </button>
       </div>
     </div>
-  </div>
+  </article>
 </template>
 
 <script setup>
 import { ref, computed } from 'vue';
+import { Eye, Heart, ShoppingBag } from 'lucide-vue-next';
 import RatingStars from './RatingStars.vue';
 import { useCartStore } from '@/stores/cartStore';
 import { useWishlistStore } from '@/stores/wishlistStore';

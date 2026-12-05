@@ -1,78 +1,96 @@
 <template>
-  <div class="max-w-xl">
-    <h2 class="text-xl font-bold text-foreground mb-6">
-      Profile Settings
-    </h2>
+  <div class="max-w-2xl">
+    <div class="mb-6">
+      <p class="text-[11px] font-medium tracking-wide uppercase text-[#726161] mb-1.5">
+        Account
+      </p>
+      <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-[#292323]">
+        Profile Settings
+      </h2>
+    </div>
 
-    <form @submit.prevent="updateProfile" class="space-y-4 text-xs">
+    <!-- Avatar row -->
+    <div class="flex items-center gap-4 mb-6 rounded-xl bg-white border border-[#F0E4E2] p-5">
+      <div class="w-12 h-12 rounded-full bg-[#292323] text-white font-semibold flex items-center justify-center text-sm shrink-0">
+        {{ initials }}
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-sm text-[#292323] truncate">{{ name || authStore.user?.name }}</p>
+        <p class="text-xs text-[#726161] truncate">{{ authStore.user?.email }}</p>
+      </div>
+    </div>
+
+    <form @submit.prevent="updateProfile" class="bg-white rounded-xl border border-[#F0E4E2] p-6 sm:p-8 space-y-5">
+      <h3 class="font-serif text-xl font-semibold text-[#292323]">Personal Details</h3>
+
       <div>
-        <label class="block font-semibold text-foreground mb-1">Full Name</label>
+        <label class="block text-xs font-medium text-[#726161] mb-1.5">Full Name</label>
         <input
           v-model="name"
           required
-          class="w-full p-2.5 bg-card border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
+          class="w-full rounded-lg border border-[#E4D3CF] bg-white px-3.5 py-2.5 text-sm text-[#292323] placeholder-[#9A8989] focus:border-[#C77D87] focus:ring-2 focus:ring-[#C77D87]/20 outline-none transition"
         />
       </div>
 
       <div>
-        <label class="block font-semibold text-foreground mb-1">Email Address</label>
+        <label class="block text-xs font-medium text-[#726161] mb-1.5">Email Address</label>
         <input
           :value="authStore.user?.email"
           disabled
-          class="w-full p-2.5 bg-muted border border-border rounded-lg text-muted-foreground text-sm cursor-not-allowed"
+          class="w-full rounded-lg border border-[#E4D3CF] bg-[#F9F2F0] px-3.5 py-2.5 text-sm text-[#726161] cursor-not-allowed"
         />
-        <p class="text-[11px] text-muted-foreground mt-1">Email cannot be changed directly.</p>
+        <p class="text-[11px] text-[#9A8989] mt-1.5">Email cannot be changed directly.</p>
       </div>
 
       <div>
-        <label class="block font-semibold text-foreground mb-1">Phone Number</label>
+        <label class="block text-xs font-medium text-[#726161] mb-1.5">Phone Number</label>
         <input
           v-model="phone"
           type="tel"
           placeholder="+91 98765 43210"
-          class="w-full p-2.5 bg-card border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
+          class="w-full rounded-lg border border-[#E4D3CF] bg-white px-3.5 py-2.5 text-sm text-[#292323] placeholder-[#9A8989] focus:border-[#C77D87] focus:ring-2 focus:ring-[#C77D87]/20 outline-none transition"
         />
       </div>
 
-      <div class="pt-4 border-t border-border">
-        <h3 class="font-bold text-foreground text-sm mb-3">Change Password (Optional)</h3>
-        
-        <div class="space-y-3">
-          <div>
-            <label class="block font-semibold text-foreground mb-1">New Password</label>
-            <input
-              v-model="password"
-              type="password"
-              minlength="6"
-              placeholder="Leave blank to keep current password"
-              class="w-full p-2.5 bg-card border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
-            />
-          </div>
-          <div>
-            <label class="block font-semibold text-foreground mb-1">Confirm New Password</label>
-            <input
-              v-model="passwordConfirmation"
-              type="password"
-              placeholder="Confirm new password"
-              class="w-full p-2.5 bg-card border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
-            />
-          </div>
+      <div class="pt-5 border-t border-[#F6ECEA] space-y-5">
+        <h3 class="font-serif text-xl font-semibold text-[#292323]">Change Password (Optional)</h3>
+
+        <div>
+          <label class="block text-xs font-medium text-[#726161] mb-1.5">New Password</label>
+          <input
+            v-model="password"
+            type="password"
+            minlength="6"
+            placeholder="Leave blank to keep current password"
+            class="w-full rounded-lg border border-[#E4D3CF] bg-white px-3.5 py-2.5 text-sm text-[#292323] placeholder-[#9A8989] focus:border-[#C77D87] focus:ring-2 focus:ring-[#C77D87]/20 outline-none transition"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-[#726161] mb-1.5">Confirm New Password</label>
+          <input
+            v-model="passwordConfirmation"
+            type="password"
+            placeholder="Confirm new password"
+            class="w-full rounded-lg border border-[#E4D3CF] bg-white px-3.5 py-2.5 text-sm text-[#292323] placeholder-[#9A8989] focus:border-[#C77D87] focus:ring-2 focus:ring-[#C77D87]/20 outline-none transition"
+          />
         </div>
       </div>
 
-      <button
-        type="submit"
-        :disabled="saving"
-        class="mt-4 px-8 py-3 rounded-lg bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider hover:bg-primary/90 transition shadow-sm disabled:opacity-50"
-      >
-        {{ saving ? 'Saving Changes...' : 'Save Profile Changes' }}
-      </button>
+      <div class="pt-2">
+        <button
+          type="submit"
+          :disabled="saving"
+          class="px-5 py-2.5 rounded-lg text-sm font-medium bg-[#C77D87] text-white hover:bg-[#B26772] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {{ saving ? 'Saving Changes...' : 'Save Profile Changes' }}
+        </button>
+      </div>
     </form>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useAuthStore } from '@/stores/authStore';
 import { useToastStore } from '@/stores/toastStore';
 import authService from '@/services/authService';
@@ -85,6 +103,12 @@ const phone = ref(authStore.user?.phone || '');
 const password = ref('');
 const passwordConfirmation = ref('');
 const saving = ref(false);
+
+const initials = computed(() => {
+  const parts = (name.value || authStore.user?.name || '').trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'SC';
+  return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+});
 
 const updateProfile = async () => {
   if (password.value && password.value !== passwordConfirmation.value) {

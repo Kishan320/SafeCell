@@ -1,35 +1,36 @@
 <template>
-  <div class="max-w-md mx-auto px-4 py-16">
-    <div class="bg-card rounded-xl p-8 sm:p-10 border border-border shadow-sm space-y-6">
-      
+  <div class="min-h-[calc(100vh-4rem)] bg-[#FFF9F7] flex items-center justify-center px-4 py-12 sm:py-16">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-[#F0E4E2] shadow-sm p-6 sm:p-10 space-y-6">
+
       <div class="text-center">
-        <h1 class="text-2xl font-bold text-foreground">
+        <p class="text-[11px] font-medium tracking-[0.14em] uppercase text-[#AD626D]">Account Recovery</p>
+        <h1 class="font-serif text-3xl font-semibold text-[#292323] mt-1">
           Reset Password
         </h1>
-        <p class="text-xs text-muted-foreground mt-1">Enter your registered email address to receive reset instructions.</p>
+        <p class="text-xs text-[#726161] mt-1.5">Enter your registered email address to receive reset instructions.</p>
       </div>
 
-      <div v-if="successMsg" class="bg-positive-bg border border-positive/20 text-positive p-4 rounded-lg text-xs space-y-2">
-        <p class="font-bold">Instructions Sent!</p>
+      <div v-if="successMsg" class="bg-[#EAF6F1] border border-[#26966F]/20 text-[#26966F] p-4 rounded-lg text-xs space-y-2">
+        <p class="font-semibold">Instructions Sent!</p>
         <p>{{ successMsg }}</p>
-        <div v-if="resetToken" class="pt-2 border-t border-positive/20">
-          <p class="font-bold">Reset Form:</p>
+        <div v-if="resetToken" class="pt-2 border-t border-[#26966F]/20">
+          <p class="font-semibold text-[#292323]">Reset Form:</p>
           <div class="space-y-2 mt-2">
             <input
               v-model="newPassword"
               type="password"
               placeholder="New password (min 6 chars)"
-              class="w-full p-2 bg-card rounded-lg border border-border text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
+              class="w-full px-3 py-2 bg-white rounded-lg border border-[#E4D3CF] text-xs text-[#292323] placeholder-[#9A8989] focus:border-[#C77D87] focus:ring-2 focus:ring-[#C77D87]/20 outline-none transition"
             />
             <input
               v-model="newPasswordConfirmation"
               type="password"
               placeholder="Confirm new password"
-              class="w-full p-2 bg-card rounded-lg border border-border text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
+              class="w-full px-3 py-2 bg-white rounded-lg border border-[#E4D3CF] text-xs text-[#292323] placeholder-[#9A8989] focus:border-[#C77D87] focus:ring-2 focus:ring-[#C77D87]/20 outline-none transition"
             />
             <button
               @click="handleResetPassword"
-              class="w-full py-2 bg-positive text-white rounded-lg font-bold text-xs hover:opacity-90"
+              class="w-full py-2 bg-[#26966F] text-white rounded-lg text-xs font-medium hover:bg-[#1F7F5C] transition-colors cursor-pointer"
             >
               Update Password Now
             </button>
@@ -37,30 +38,30 @@
         </div>
       </div>
 
-      <form v-else @submit.prevent="handleForgotPassword" class="space-y-4 text-xs">
+      <form v-else @submit.prevent="handleForgotPassword" class="space-y-4">
         <div>
-          <label class="block font-bold text-foreground mb-1">Email Address</label>
+          <label class="block text-xs font-medium text-[#726161] mb-1.5">Email Address</label>
           <input
             v-model="email"
             type="email"
             required
             placeholder="your.email@example.com"
-            class="w-full p-3 bg-card border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
+            class="w-full rounded-lg border border-[#E4D3CF] bg-white px-3.5 py-2.5 text-sm text-[#292323] placeholder-[#9A8989] focus:border-[#C77D87] focus:ring-2 focus:ring-[#C77D87]/20 outline-none transition"
           />
         </div>
 
         <button
           type="submit"
           :disabled="loading"
-          class="w-full py-3.5 rounded-lg bg-primary text-primary-foreground font-bold text-sm hover:bg-primary/90 transition shadow-sm disabled:opacity-50"
+          class="w-full py-3 rounded-lg bg-[#C77D87] text-white text-sm font-medium hover:bg-[#B26772] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {{ loading ? 'Generating Instructions...' : 'Send Reset Link' }}
         </button>
       </form>
 
-      <div class="pt-4 border-t border-border text-center text-xs text-muted-foreground">
+      <div class="pt-4 border-t border-[#F0E4E2] text-center text-xs text-[#726161]">
         Remember your password?
-        <router-link to="/login" class="font-bold text-primary underline ml-1">
+        <router-link to="/login" class="font-semibold text-[#AD626D] hover:underline ml-1">
           Back to Login
         </router-link>
       </div>

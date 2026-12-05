@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-background text-foreground">
+  <div id="top" class="min-h-screen flex flex-col bg-[#FFF9F7] text-[#292323]">
     <!-- Announcement Topbar -->
     <AnnouncementBar />
 
@@ -7,7 +7,7 @@
     <Navbar />
 
     <!-- Main Content View -->
-    <main class="flex-grow">
+    <main class="flex-1">
       <router-view v-slot="{ Component }">
         <transition name="fade" mode="out-in">
           <component :is="Component" @open-quick-view="handleOpenQuickView" />
