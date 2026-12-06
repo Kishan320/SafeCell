@@ -1,2 +1,13 @@
 *
 !.gitignore
+!def.png
+!banner/
+!banner/**
+!brand/
+!brand/**
+!category/
+!category/**
+!company/
+!company/**
+!product/
+!product/serum-prod-*.png
