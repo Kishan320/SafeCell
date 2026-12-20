@@ -1,15 +1,15 @@
 <template>
-  <div class="min-h-screen flex bg-[#FFF9F7] text-[#292323]">
+  <div class="h-screen overflow-hidden flex bg-[#FFFCFA] text-[#26201E]">
     <!-- Mobile Drawer Overlay -->
     <div
       v-if="mobileOpen"
-      class="fixed inset-0 z-40 bg-[#292323]/40 backdrop-blur-[2px] md:hidden"
+      class="fixed inset-0 z-40 bg-[#26201E]/40 backdrop-blur-[2px] md:hidden"
       @click="mobileOpen = false"
     />
 
-    <!-- Admin Sidebar (white, elegant) -->
+    <!-- Fixed Admin Sidebar -->
     <aside
-      class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-[#F0E4E2] flex flex-col transition-transform duration-200 md:translate-x-0 md:static md:z-auto flex-shrink-0"
+      class="fixed inset-y-0 left-0 z-50 w-64 h-full bg-white border-r border-[#EFE6DD] flex flex-col transition-transform duration-200 md:translate-x-0 md:static md:z-auto shrink-0"
       :class="mobileOpen ? 'translate-x-0' : '-translate-x-full'"
     >
       <!-- Logo -->
@@ -70,10 +70,10 @@
       </div>
     </aside>
 
-    <!-- Admin Main Body -->
-    <div class="flex-1 flex flex-col min-w-0">
-      <!-- Top Bar -->
-      <header class="h-16 bg-white border-b border-[#F0E4E2] px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+    <!-- Admin Main Body (Header fixed, only content scrolls) -->
+    <div class="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden">
+      <!-- Fixed Top Header -->
+      <header class="h-16 bg-white border-b border-[#EFE6DD] px-4 sm:px-6 flex items-center justify-between gap-4 shrink-0 z-30">
         <div class="flex items-center gap-3 min-w-0">
           <button
             type="button"
@@ -146,10 +146,18 @@
         </div>
       </header>
 
-      <!-- Content Page View -->
-      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
-        <router-view />
+      <!-- Independently Scrollable Content Area -->
+      <main ref="mainScrollRef" class="flex-1 min-h-0 overflow-y-auto scrollbar-thin">
+        <div class="p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
+          <router-view />
+        </div>
       </main>
+
+      <!-- Fixed Admin Footer -->
+      <footer class="h-10 bg-white border-t border-[#EFE6DD] px-4 sm:px-6 flex items-center justify-between text-[11px] text-[#7C6E68] shrink-0">
+        <span>© {{ new Date().getFullYear() }} SafeCell Admin Console</span>
+        <span class="hidden sm:inline">Single-Product Storefront Management</span>
+      </footer>
     </div>
 
     <!-- Toast Notification for admin -->
@@ -158,7 +166,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import {
   BarChart3,
@@ -190,6 +198,13 @@ const authStore = useAuthStore();
 
 const mobileOpen = ref(false);
 const profileOpen = ref(false);
+const mainScrollRef = ref(null);
+
+watch(() => route.fullPath, () => {
+  if (mainScrollRef.value) {
+    mainScrollRef.value.scrollTop = 0;
+  }
+});
 
 const navItems = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard },
@@ -206,7 +221,9 @@ const navItems = [
 ];
 
 const isActive = (to) =>
-  to === '/admin' ? route.path === '/admin' : route.path.startsWith(to);
+  to === '/admin'
+    ? route.path === '/admin' || route.path === '/admin/dashboard'
+    : route.path.startsWith(to);
 
 const handleLogout = async () => {
   await authStore.logout();
