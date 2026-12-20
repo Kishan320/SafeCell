@@ -129,8 +129,45 @@ const router = createRouter({
         if (savedPosition) {
             return savedPosition;
         }
+        if (to.hash) {
+            return {
+                el: to.hash,
+                behavior: 'smooth',
+                top: 80,
+            };
+        }
         return { top: 0, behavior: 'smooth' };
     },
+});
+
+const seoByRoute = {
+    home: {
+        title: 'SafeCell Body Lotion | Dry & Combination Skin | 2% Niacinamide, Avocado Oil, 48H Hydration',
+        description: 'Shop SafeCell Advanced Daily Moisturising Body Lotion (300 ml) — Pack of 1 (₹399), Pack of 2 (₹612) & Pack of 3 (₹799). With 2% Niacinamide, Avocado Oil, Pro-Vitamin B5, Glycerin & Vitamin E. Free delivery & 10% off with SAFECELL10.',
+    },
+    shop: {
+        title: 'Shop SafeCell Body Lotion Packs (1, 2 & 3 Pack) | Save up to 57%',
+        description: 'Compare Pack of 1 (₹399), Pack of 2 (₹612) and Pack of 3 (₹799) of SafeCell Body Lotion (300 ml) with 2% Niacinamide & Avocado Oil. Free delivery & extra 10% off with SAFECELL10.',
+    },
+    about: {
+        title: 'About SafeCell | Rejuvenation • Protection • Purity',
+        description: 'Learn about SafeCell Advanced Daily Moisturising Body Lotion and our dermatologist-tested 5-active formula crafted for all skin types.',
+    },
+    contact: {
+        title: 'Contact SafeCell | Customer Care & Skincare Support',
+        description: 'Need help choosing your pack or tracking your order? Reach out to the SafeCell support team.',
+    },
+};
+
+router.afterEach((to) => {
+    const meta = seoByRoute[to.name];
+    if (meta) {
+        document.title = meta.title;
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) {
+            descTag.setAttribute('content', meta.description);
+        }
+    }
 });
 
 router.beforeEach(async (to, from, next) => {

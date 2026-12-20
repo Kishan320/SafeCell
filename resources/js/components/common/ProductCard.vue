@@ -3,11 +3,11 @@
     class="group bg-white rounded-xl border border-[#F0E4E2] overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md flex flex-col"
   >
     <!-- Image area -->
-    <div class="relative w-full aspect-square bg-[#F9F2F0] overflow-hidden">
+    <div class="relative w-full aspect-square bg-[#FBF2F4] overflow-hidden">
       <!-- Discount Badge -->
       <span
         v-if="product.discount_percentage > 0"
-        class="absolute top-3 left-3 z-10 bg-white/92 backdrop-blur-sm text-[#292323] text-[11px] font-medium px-2 py-0.5 rounded tabular-nums"
+        class="absolute top-3 left-3 z-10 bg-[#26201E] text-[#DFC690] text-[10px] font-semibold tracking-wide px-2.5 py-1 rounded-full tabular-nums shadow-xs"
       >
         {{ product.discount_percentage }}% OFF
       </span>
@@ -43,11 +43,11 @@
       </div>
 
       <!-- Product Image with Link -->
-      <router-link :to="`/product/${product.slug}`" class="block w-full h-full p-4">
+      <router-link :to="`/product/${product.slug}`" class="block w-full h-full">
         <img
           :src="product.thumbnail || '/storage/def.png'"
           :alt="product.name"
-          class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
           @error="$event.target.src = '/storage/def.png'"
         />
@@ -90,7 +90,7 @@
         <button
           @click="addToBag"
           :disabled="adding || product.stock <= 0"
-          class="inline-flex items-center justify-center gap-1.5 p-2 sm:px-3.5 sm:py-2 rounded-lg text-xs font-medium bg-[#292323] text-white hover:bg-[#C77D87] disabled:bg-[#D4C7C4] disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          class="inline-flex items-center justify-center gap-1.5 p-2 sm:px-4 sm:py-2 rounded-full text-xs font-medium bg-[#26201E] text-white hover:bg-[#9E7B3B] disabled:bg-[#D4C7C4] disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           :title="product.stock <= 0 ? 'Out of Stock' : 'Add to Bag'"
         >
           <ShoppingBag class="w-3.5 h-3.5" />
@@ -103,6 +103,7 @@
 
 <script setup>
 import { ref, computed } from 'vue';
+import { useRouter } from 'vue-router';
 import { Eye, Heart, ShoppingBag } from 'lucide-vue-next';
 import RatingStars from './RatingStars.vue';
 import { useCartStore } from '@/stores/cartStore';
@@ -117,6 +118,7 @@ const props = defineProps({
 
 defineEmits(['quick-view']);
 
+const router = useRouter();
 const cartStore = useCartStore();
 const wishlistStore = useWishlistStore();
 const adding = ref(false);
@@ -131,7 +133,10 @@ const toggleWishlist = () => {
 
 const addToBag = async () => {
   adding.value = true;
-  await cartStore.addToCart(props.product.id, null, 1);
+  const ok = await cartStore.addToCart(props.product.id, null, 1);
   adding.value = false;
+  if (ok) {
+    router.push('/cart');
+  }
 };
 </script>

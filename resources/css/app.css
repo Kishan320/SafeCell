@@ -7,8 +7,8 @@
    ============================================================ */
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Poppins', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Veloura brand palette */
@@ -33,7 +33,22 @@
   --color-brand-warning: #C98722;
   --color-brand-danger: #DC5656;
 
-  /* Mapped aliases — keep existing utility names working on the Veloura palette */
+  /* SafeCell Luxury Skincare palette — soft pink, white, warm beige & subtle gold */
+  --color-blush: #F8E6EA;
+  --color-blush-deep: #E8C4CD;
+  --color-rose-soft: #C98A99;
+  --color-rose-ink: #8E5161;
+  --color-beige: #F6F0E9;
+  --color-beige-mid: #ECE2D7;
+  --color-beige-border: #E2D5C7;
+  --color-gold: #C29D57;
+  --color-gold-dark: #9E7B3B;
+  --color-gold-soft: #EFE3C8;
+  --color-ink: #26201E;
+  --color-ink-soft: #594D48;
+  --color-ink-muted: #7C6E68;
+
+  /* Mapped aliases — keep existing utility names working seamlessly */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -77,21 +92,21 @@
 @layer base {
   :root {
     /* Veloura palette mapped onto the original token names */
-    --background: #FFF9F7;
-    --foreground: #292323;
-    --primary: #C77D87;
+    --background: #FFFCFA;
+    --foreground: #26201E;
+    --primary: #B57383;
     --primary-foreground: #FFFFFF;
-    --secondary: #F9F2F0;
-    --secondary-foreground: #AD626D;
-    --accent: #AD626D;
+    --secondary: #F6F0E9;
+    --secondary-foreground: #8E5161;
+    --accent: #C29D57;
     --accent-foreground: #FFFFFF;
-    --muted: #F9F2F0;
-    --muted-foreground: #726161;
+    --muted: #F6F0E9;
+    --muted-foreground: #7C6E68;
     --card: #FFFFFF;
-    --card-foreground: #292323;
-    --border: #F0E4E2;
-    --input: #F0E4E2;
-    --ring: #C77D87;
+    --card-foreground: #26201E;
+    --border: #E9DDD2;
+    --input: #E2D5C7;
+    --ring: #C29D57;
     --positive: #26966F;
     --positive-bg: #EAF6F1;
     --warning: #C98722;
@@ -119,7 +134,7 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -129,9 +144,9 @@
     margin: 0;
   }
 
-  /* Veloura signature: serif display headings */
+  /* Headings use Poppins sans-serif */
   h1, h2, h3, .font-display {
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     text-wrap: balance;
   }
 
@@ -274,6 +289,25 @@
   --color-peach: #F5E8E6;
   --color-sage: #26966F;
   --color-charcoal: #292323;
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(194, 157, 87, 0.55) 50%, transparent 100%);
+}
+
+.luxury-glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.shimmer-gold {
+  background: linear-gradient(120deg, #C29D57 0%, #DFC690 48%, #B08A43 100%);
+}
+
+.will-animate {
+  will-change: transform, opacity;
 }
 
 /* Animations */

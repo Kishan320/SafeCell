@@ -12,8 +12,8 @@ export const useCartStore = defineStore('cart', {
         formattedShippingFee: 'Free',
         total: 0,
         formattedTotal: '₹0.00',
-        freeShippingMin: 499,
-        freeShippingRemaining: 499,
+        freeShippingMin: 0,
+        freeShippingRemaining: 0,
         isDrawerOpen: false,
         loading: false,
     }),
@@ -35,8 +35,8 @@ export const useCartStore = defineStore('cart', {
                 const res = await cartService.addItem(productId, variantId, quantity);
                 if (res.success && res.data) {
                     this.updateCartData(res.data);
-                    toast.success('Added to your beauty bag!');
-                    this.isDrawerOpen = true; // Open drawer for immediate feedback
+                    toast.success('Added to your bag!');
+                    this.isDrawerOpen = false;
                     return true;
                 }
             } catch (err) {
@@ -90,8 +90,8 @@ export const useCartStore = defineStore('cart', {
             this.formattedShippingFee = data.formatted_shipping_fee || 'Free';
             this.total = data.total || 0;
             this.formattedTotal = data.formatted_total || '₹0.00';
-            this.freeShippingMin = data.free_shipping_min || 499;
-            this.freeShippingRemaining = data.free_shipping_remaining || 0;
+            this.freeShippingMin = data.free_shipping_min ?? 0;
+            this.freeShippingRemaining = data.free_shipping_remaining ?? 0;
         },
         openDrawer() {
             this.isDrawerOpen = true;

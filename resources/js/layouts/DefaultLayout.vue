@@ -1,5 +1,5 @@
 <template>
-  <div id="top" class="min-h-screen flex flex-col bg-[#FFF9F7] text-[#292323]">
+  <div id="top" class="min-h-screen flex flex-col bg-[#FFFCFA] text-[#26201E]">
     <!-- Announcement Topbar -->
     <AnnouncementBar />
 
@@ -14,9 +14,6 @@
         </transition>
       </router-view>
     </main>
-
-    <!-- Global Cart Drawer -->
-    <CartDrawer />
 
     <!-- Quick View Modal -->
     <QuickViewModal
@@ -38,7 +35,6 @@ import { ref } from 'vue';
 import AnnouncementBar from '@/components/common/AnnouncementBar.vue';
 import Navbar from '@/components/common/Navbar.vue';
 import Footer from '@/components/common/Footer.vue';
-import CartDrawer from '@/components/common/CartDrawer.vue';
 import QuickViewModal from '@/components/common/QuickViewModal.vue';
 import ToastNotification from '@/components/common/ToastNotification.vue';
 

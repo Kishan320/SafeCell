@@ -40,10 +40,11 @@ class CartController extends BaseApiController
                     $guestCart->delete();
                 }
             }
+
             return $cart;
         }
 
-        if (!$sessionId) {
+        if (! $sessionId) {
             $sessionId = Str::uuid()->toString();
         }
 
@@ -65,18 +66,18 @@ class CartController extends BaseApiController
                 'unit' => $item->product->unit ?? '',
                 'variant_name' => $item->variant->variant_name ?? null,
                 'price' => (float) $item->price,
-                'formatted_price' => '₹' . number_format($item->price, 2),
+                'formatted_price' => '₹'.number_format($item->price, 2),
                 'quantity' => (int) $item->quantity,
                 'subtotal' => round($item->price * $item->quantity, 2),
-                'formatted_subtotal' => '₹' . number_format($item->price * $item->quantity, 2),
+                'formatted_subtotal' => '₹'.number_format($item->price * $item->quantity, 2),
                 'image' => $item->product->thumbnail ?? ($item->product->primaryImage->image ?? '/storage/def.png'),
                 'stock' => $item->product->stock ?? 0,
             ];
         });
 
         $subtotal = round($items->sum('subtotal'), 2);
-        $freeShippingMin = 499.00;
-        $shippingFee = $subtotal >= $freeShippingMin || $subtotal == 0 ? 0.00 : 50.00;
+        $freeShippingMin = 0.00;
+        $shippingFee = 0.00;
         $total = round($subtotal + $shippingFee, 2);
 
         return $this->successResponse([
@@ -85,13 +86,13 @@ class CartController extends BaseApiController
             'items' => $items,
             'items_count' => (int) $items->sum('quantity'),
             'subtotal' => $subtotal,
-            'formatted_subtotal' => '₹' . number_format($subtotal, 2),
+            'formatted_subtotal' => '₹'.number_format($subtotal, 2),
             'shipping_fee' => $shippingFee,
-            'formatted_shipping_fee' => $shippingFee == 0 ? 'Free' : '₹' . number_format($shippingFee, 2),
+            'formatted_shipping_fee' => $shippingFee == 0 ? 'Free' : '₹'.number_format($shippingFee, 2),
             'free_shipping_min' => $freeShippingMin,
             'free_shipping_remaining' => max(0, $freeShippingMin - $subtotal),
             'total' => $total,
-            'formatted_total' => '₹' . number_format($total, 2),
+            'formatted_total' => '₹'.number_format($total, 2),
         ]);
     }
 

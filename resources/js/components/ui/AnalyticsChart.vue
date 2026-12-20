@@ -93,12 +93,12 @@ const lineOptions = computed(() => ({
     legend: {
       display: props.datasets.length > 1,
       position: 'bottom',
-      labels: { boxWidth: 10, font: { family: 'Plus Jakarta Sans', size: 11 }, color: '#726161' },
+      labels: { boxWidth: 10, font: { family: 'Poppins', size: 11 }, color: '#726161' },
     },
     tooltip: {
       backgroundColor: '#292323',
       padding: 10,
-      titleFont: { family: 'Plus Jakarta Sans', size: 12 },
+      titleFont: { family: 'Poppins', size: 12 },
       bodyFont: { family: 'JetBrains Mono', size: 12 },
     },
   },
@@ -121,7 +121,7 @@ const barOptions = computed(() => ({
     legend: {
       display: props.datasets.length > 1,
       position: 'bottom',
-      labels: { boxWidth: 10, font: { family: 'Plus Jakarta Sans', size: 11 }, color: '#726161' },
+      labels: { boxWidth: 10, font: { family: 'Poppins', size: 11 }, color: '#726161' },
     },
     tooltip: {
       backgroundColor: '#292323',
@@ -147,7 +147,7 @@ const doughnutOptions = computed(() => ({
   plugins: {
     legend: {
       position: 'bottom',
-      labels: { boxWidth: 10, padding: 14, font: { family: 'Plus Jakarta Sans', size: 11 }, color: '#5C4E4E' },
+      labels: { boxWidth: 10, padding: 14, font: { family: 'Poppins', size: 11 }, color: '#5C4E4E' },
     },
   },
 }));

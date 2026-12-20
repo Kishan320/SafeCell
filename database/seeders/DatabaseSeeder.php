@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             CatalogSeeder::class,
             CustomerSeeder::class,
             OrderAndEngagementSeeder::class,
+            SingleProductBodyLotionSeeder::class,
         ]);
     }
 }

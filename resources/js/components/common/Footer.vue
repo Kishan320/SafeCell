@@ -1,105 +1,102 @@
 <template>
-  <footer class="bg-[#231E1E] text-[#E6D9D6] border-t border-[#362E2E] pt-14 pb-10">
+  <footer class="bg-[#231D1B] text-[#F2EAE3] border-t border-[#C29D57]/30 pt-16 pb-24 sm:pb-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- Top Newsletter Callout -->
-      <div class="pb-12 mb-12 border-b border-[#3A3131] grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-        <div>
-          <span class="text-[11px] uppercase tracking-[0.2em] text-[#E8BFC3] font-medium">Join The SafeCell Ritual</span>
-          <h3 class="font-serif text-2xl sm:text-3xl font-semibold mt-2 text-white">
-            Receive 10% off your first skincare order
+      <!-- Newsletter -->
+      <div class="pb-14 mb-12 border-b border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-2.5">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#DFC690] font-medium">The SafeCell Private List</p>
+          <h3 class="font-serif text-3xl sm:text-4xl font-medium text-white leading-tight">
+            Unlock 10% off your first ritual
           </h3>
-          <p class="text-[#BCAEAA] text-sm mt-2 max-w-lg leading-relaxed">
-            Be the first to experience new dermatological innovations, cellular health masterclasses, and private promotions.
+          <p class="text-[#C7BBB3] text-sm leading-relaxed max-w-lg">
+            Receive skincare notes, hydration guides, and exclusive offers on SafeCell Advanced Daily Moisturising Body Lotion.
           </p>
         </div>
-        <div>
+        <div class="lg:col-span-6">
           <form @submit.prevent="handleNewsletter" class="flex flex-col sm:flex-row gap-3">
             <input
               v-model="emailInput"
               type="email"
               required
-              placeholder="Enter your email address"
-              class="flex-1 bg-white/5 border border-[#4A3F3F] rounded-lg px-5 py-3 text-sm text-white placeholder-[#9C8D89] focus:outline-none focus:border-[#C77D87] focus:ring-2 focus:ring-[#C77D87]/30 transition"
+              placeholder="Your email address"
+              aria-label="Email address"
+              class="flex-1 bg-white/5 border border-white/18 rounded-full px-6 py-3.5 text-sm text-white placeholder-[#A59890] focus:outline-none focus:border-[#C29D57] focus:ring-2 focus:ring-[#C29D57]/25 transition"
             />
             <button
               type="submit"
               :disabled="loading"
-              class="px-8 py-3 rounded-lg bg-[#C77D87] text-white font-medium text-sm hover:bg-[#B26772] transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap cursor-pointer"
+              class="px-8 py-3.5 rounded-full bg-[#C29D57] text-[#231D1B] font-semibold text-xs uppercase tracking-[0.14em] hover:bg-[#DFC690] transition-colors disabled:opacity-50 whitespace-nowrap cursor-pointer"
             >
-              {{ loading ? 'Subscribing...' : 'Subscribe' }}
+              {{ loading ? 'Joining...' : 'Join List' }}
             </button>
           </form>
-          <p v-if="successMsg" class="text-[#7FD3B4] text-xs mt-2">{{ successMsg }}</p>
+          <p v-if="successMsg" class="text-[#B8E6D3] text-xs mt-2.5 px-2">{{ successMsg }}</p>
         </div>
       </div>
 
       <!-- Links Grid -->
       <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 pb-12">
-        <!-- Brand Info -->
         <div class="col-span-2 space-y-4">
-          <router-link to="/" class="font-serif text-2xl font-semibold tracking-[0.16em] text-white inline-block">
-            SAFECELL
+          <router-link to="/" class="inline-block">
+            <span class="font-serif text-3xl font-semibold tracking-[0.22em] text-white">SAFECELL</span>
+            <span class="block text-[10px] tracking-[0.26em] uppercase text-[#C29D57] mt-1">
+              Rejuvenation • Protection • Purity
+            </span>
           </router-link>
-          <p class="text-[#BCAEAA] text-xs sm:text-sm leading-relaxed max-w-sm">
-            SafeCell pioneers cellular barrier restoration with dermatologically proven, biomimetic skincare essentials designed for confidence and everyday radiance.
+          <p class="text-[#C7BBB3] text-xs sm:text-sm leading-relaxed max-w-sm">
+            Elevated daily body care formulated with 2% Niacinamide, Avocado Oil, Pro-Vitamin B5, Glycerin &amp; Vitamin E for effortless 48-hour hydration.
           </p>
-          <div class="flex flex-wrap gap-2 text-[11px] text-[#C8BAB6]">
-            <span class="px-2.5 py-1 rounded-full bg-white/5 border border-[#4A3F3F]">Cruelty-Free</span>
-            <span class="px-2.5 py-1 rounded-full bg-white/5 border border-[#4A3F3F]">Derm Tested</span>
-            <span class="px-2.5 py-1 rounded-full bg-white/5 border border-[#4A3F3F]">Clean Actives</span>
+          <div class="flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.12em] text-[#DFC690]">
+            <span class="px-3 py-1 rounded-full border border-[#C29D57]/35 bg-white/[0.03]">Paraben Free</span>
+            <span class="px-3 py-1 rounded-full border border-[#C29D57]/35 bg-white/[0.03]">Cruelty Free</span>
+            <span class="px-3 py-1 rounded-full border border-[#C29D57]/35 bg-white/[0.03]">In Vivo Tested</span>
           </div>
         </div>
 
-        <!-- Shop by Category -->
         <div>
-          <h4 class="font-serif text-lg font-semibold text-white mb-4">Shop Formulas</h4>
-          <ul class="space-y-2.5 text-xs sm:text-sm text-[#C8BAB6]">
-            <li><router-link to="/shop?category=face-serum" class="hover:text-white transition-colors">Cellular Serums</router-link></li>
-            <li><router-link to="/shop?category=moisturizer" class="hover:text-white transition-colors">Moisture Creams</router-link></li>
-            <li><router-link to="/shop?category=sunscreen" class="hover:text-white transition-colors">Invisible SPF 50+</router-link></li>
-            <li><router-link to="/shop?category=face-wash" class="hover:text-white transition-colors">Cleansers</router-link></li>
-            <li><router-link to="/shop?category=body-lotion" class="hover:text-white transition-colors">Body Lotions</router-link></li>
-            <li><router-link to="/shop?category=lip-balm" class="hover:text-white transition-colors">Lip Treatments</router-link></li>
+          <h4 class="font-serif text-xl font-medium text-white mb-4">Shop Packs</h4>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-[#C7BBB3]">
+            <li><router-link to="/product/safecell-body-lotion-pack-of-1" class="hover:text-[#DFC690] transition-colors">1 Pack (300 ml) — ₹399</router-link></li>
+            <li><router-link to="/product/safecell-body-lotion-pack-of-2" class="hover:text-[#DFC690] transition-colors">2 Packs (600 ml) — ₹612</router-link></li>
+            <li><router-link to="/product/safecell-body-lotion-pack-of-3" class="hover:text-[#DFC690] transition-colors">3 Packs (900 ml) — ₹799</router-link></li>
+            <li><router-link to="/shop" class="hover:text-[#DFC690] transition-colors">Compare All Packs</router-link></li>
           </ul>
         </div>
 
-        <!-- About SafeCell -->
         <div>
-          <h4 class="font-serif text-lg font-semibold text-white mb-4">The Science</h4>
-          <ul class="space-y-2.5 text-xs sm:text-sm text-[#C8BAB6]">
-            <li><router-link to="/about" class="hover:text-white transition-colors">About SafeCell</router-link></li>
-            <li><router-link to="/about" class="hover:text-white transition-colors">Our Clinical Philosophy</router-link></li>
-            <li><router-link to="/contact" class="hover:text-white transition-colors">Skincare Concierge</router-link></li>
-            <li><router-link to="/shop" class="hover:text-white transition-colors">All Products</router-link></li>
-            <li><router-link to="/login" class="hover:text-white transition-colors">Member Portal</router-link></li>
+          <h4 class="font-serif text-xl font-medium text-white mb-4">Explore</h4>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-[#C7BBB3]">
+            <li><router-link to="/#benefits" class="hover:text-[#DFC690] transition-colors">Key Benefits</router-link></li>
+            <li><router-link to="/#ingredients" class="hover:text-[#DFC690] transition-colors">5 Active Ingredients</router-link></li>
+            <li><router-link to="/#texture" class="hover:text-[#DFC690] transition-colors">Texture &amp; Ritual</router-link></li>
+            <li><router-link to="/#gallery" class="hover:text-[#DFC690] transition-colors">Product Gallery</router-link></li>
+            <li><router-link to="/#reviews" class="hover:text-[#DFC690] transition-colors">Customer Reviews</router-link></li>
+            <li><router-link to="/#faq" class="hover:text-[#DFC690] transition-colors">FAQs</router-link></li>
           </ul>
         </div>
 
-        <!-- Customer Care & Policies -->
         <div>
-          <h4 class="font-serif text-lg font-semibold text-white mb-4">Care &amp; Legal</h4>
-          <ul class="space-y-2.5 text-xs sm:text-sm text-[#C8BAB6]">
-            <li><router-link to="/contact" class="hover:text-white transition-colors">Contact Us</router-link></li>
-            <li><router-link to="/policies/shipping" class="hover:text-white transition-colors">Shipping Policy</router-link></li>
-            <li><router-link to="/policies/refund" class="hover:text-white transition-colors">Return &amp; Refunds</router-link></li>
-            <li><router-link to="/policies/privacy" class="hover:text-white transition-colors">Privacy Policy</router-link></li>
-            <li><router-link to="/policies/terms" class="hover:text-white transition-colors">Terms of Service</router-link></li>
+          <h4 class="font-serif text-xl font-medium text-white mb-4">Concierge</h4>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-[#C7BBB3]">
+            <li><router-link to="/about" class="hover:text-[#DFC690] transition-colors">Our Story</router-link></li>
+            <li><router-link to="/contact" class="hover:text-[#DFC690] transition-colors">Contact Us</router-link></li>
+            <li><router-link to="/shipping-policy" class="hover:text-[#DFC690] transition-colors">Shipping Policy</router-link></li>
+            <li><router-link to="/refund-policy" class="hover:text-[#DFC690] transition-colors">Returns &amp; Refunds</router-link></li>
+            <li><router-link to="/privacy-policy" class="hover:text-[#DFC690] transition-colors">Privacy Policy</router-link></li>
+            <li><router-link to="/terms-and-conditions" class="hover:text-[#DFC690] transition-colors">Terms</router-link></li>
           </ul>
         </div>
       </div>
 
       <!-- Bottom Bar -->
-      <div class="pt-6 border-t border-[#3A3131] flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#9C8D89]">
-        <div>
-          © {{ new Date().getFullYear() }} SafeCell Skin Science Labs. All rights reserved.
-        </div>
-        <div class="flex items-center gap-4">
-          <span>100% Secure Checkout</span>
-          <span class="text-[#6B5E5E]">•</span>
+      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#A59890]">
+        <div>© {{ new Date().getFullYear() }} SafeCell Skincare. All rights reserved.</div>
+        <div class="flex flex-wrap justify-center items-center gap-4">
+          <span>FREE Express Delivery</span>
+          <span class="text-[#C29D57]/60">•</span>
           <span>Cash on Delivery</span>
-          <span class="text-[#6B5E5E]">•</span>
-          <span>Razorpay Verified</span>
+          <span class="text-[#C29D57]/60">•</span>
+          <span>Razorpay Secure Checkout</span>
         </div>
       </div>
     </div>
@@ -127,7 +124,7 @@ const handleNewsletter = async () => {
       toast.success(res.message);
       emailInput.value = '';
     }
-  } catch (err) {
+  } catch {
     toast.error('Failed to subscribe. Please try again.');
   } finally {
     loading.value = false;

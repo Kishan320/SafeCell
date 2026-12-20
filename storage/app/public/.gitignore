@@ -11,3 +11,5 @@
 !company/**
 !product/
 !product/serum-prod-*.png
+!product/body-lotion/
+!product/body-lotion/**

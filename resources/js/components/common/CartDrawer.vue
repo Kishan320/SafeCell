@@ -29,19 +29,12 @@
         <!-- Free Shipping Progress Indicator -->
         <div class="bg-[#FDF5F3] px-6 py-3 border-b border-[#F0E4E2]">
           <div class="flex justify-between items-center text-xs font-medium text-[#5C4E4E] mb-1.5">
-            <span v-if="cartStore.freeShippingRemaining <= 0" class="text-[#26966F] font-semibold flex items-center">
-              🎉 Congratulations! You unlocked Free Shipping!
+            <span class="text-[#26966F] font-semibold flex items-center">
+              🎉 Free Express Delivery unlocked on your order!
             </span>
-            <span v-else>
-              Add <span class="font-semibold text-[#292323] tabular-nums">₹{{ cartStore.freeShippingRemaining.toFixed(2) }}</span> more for Free Delivery
-            </span>
-            <span class="tabular-nums text-[#726161]">₹{{ cartStore.freeShippingMin }}</span>
           </div>
           <div class="w-full bg-[#F0E4E2] h-1.5 rounded-full overflow-hidden">
-            <div
-              class="bg-[#C77D87] h-full rounded-full transition-all duration-500"
-              :style="{ width: Math.min(100, (cartStore.subtotal / cartStore.freeShippingMin) * 100) + '%' }"
-            ></div>
+            <div class="bg-[#26966F] h-full rounded-full w-full transition-all duration-500"></div>
           </div>
         </div>
 

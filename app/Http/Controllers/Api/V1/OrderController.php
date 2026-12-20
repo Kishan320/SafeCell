@@ -82,7 +82,7 @@ class OrderController extends BaseApiController
                 // Items passed explicitly
                 foreach ($request->items as $itemData) {
                     $product = Product::findOrFail($itemData['product_id']);
-                    $variant = !empty($itemData['variant_id']) ? $product->variants()->find($itemData['variant_id']) : null;
+                    $variant = ! empty($itemData['variant_id']) ? $product->variants()->find($itemData['variant_id']) : null;
                     $price = $variant ? (float) $variant->price : (float) $product->final_price;
                     $quantity = (int) $itemData['quantity'];
                     $itemSubtotal = round($price * $quantity, 2);
@@ -91,7 +91,7 @@ class OrderController extends BaseApiController
                     $orderItemsData[] = [
                         'product_id' => $product->id,
                         'variant_id' => $variant?->id,
-                        'product_name' => $product->name . ($variant ? " ({$variant->variant_name})" : ''),
+                        'product_name' => $product->name.($variant ? " ({$variant->variant_name})" : ''),
                         'product_sku' => $variant?->sku ?? $product->sku,
                         'product_image' => $product->thumbnail,
                         'price' => $price,
@@ -109,7 +109,7 @@ class OrderController extends BaseApiController
                 }
                 $cart = $cartQuery->with(['items.product', 'items.variant'])->first();
 
-                if (!$cart || $cart->items->isEmpty()) {
+                if (! $cart || $cart->items->isEmpty()) {
                     return $this->errorResponse('Your shopping cart is empty.', 422);
                 }
 
@@ -124,7 +124,7 @@ class OrderController extends BaseApiController
                     $orderItemsData[] = [
                         'product_id' => $product->id,
                         'variant_id' => $variant?->id,
-                        'product_name' => $product->name . ($variant ? " ({$variant->variant_name})" : ''),
+                        'product_name' => $product->name.($variant ? " ({$variant->variant_name})" : ''),
                         'product_sku' => $variant?->sku ?? $product->sku,
                         'product_image' => $product->thumbnail,
                         'price' => $price,
@@ -146,8 +146,8 @@ class OrderController extends BaseApiController
                 }
             }
 
-            // Shipping fee (free above 499)
-            $shippingAmount = ($subtotal - $discountAmount) >= 499.00 ? 0.00 : 50.00;
+            // Free delivery on all SafeCell Body Lotion packs
+            $shippingAmount = 0.00;
             $taxAmount = 0.00; // inclusive in cosmetics prices in India
             $totalAmount = round(max(0, ($subtotal - $discountAmount) + $shippingAmount + $taxAmount), 2);
 
@@ -172,7 +172,7 @@ class OrderController extends BaseApiController
                 OrderItem::create($item);
 
                 // Inventory deduction
-                if (!empty($item['product_id'])) {
+                if (! empty($item['product_id'])) {
                     $product = Product::find($item['product_id']);
                     if ($product) {
                         $product->decrement('stock', $item['quantity']);
@@ -188,7 +188,7 @@ class OrderController extends BaseApiController
                             'quantity' => -$item['quantity'],
                             'type' => 'order_deduction',
                             'reference' => $order->order_number,
-                            'notes' => 'Stock deduction for order ' . $order->order_number,
+                            'notes' => 'Stock deduction for order '.$order->order_number,
                         ]);
                     }
                 }
@@ -214,7 +214,7 @@ class OrderController extends BaseApiController
             OrderStatusHistory::create([
                 'order_id' => $order->id,
                 'status' => 'pending',
-                'comment' => 'Order placed successfully via ' . strtoupper($order->payment_method),
+                'comment' => 'Order placed successfully via '.strtoupper($order->payment_method),
                 'created_by' => $user ? $user->name : 'Guest',
             ]);
 
@@ -223,7 +223,7 @@ class OrderController extends BaseApiController
                 'order_id' => $order->id,
                 'user_id' => $user?->id,
                 'payment_method' => $order->payment_method,
-                'transaction_id' => 'TXN-' . strtoupper(Str::random(10)),
+                'transaction_id' => 'TXN-'.strtoupper(Str::random(10)),
                 'amount' => $order->total_amount,
                 'currency' => 'INR',
                 'status' => 'pending',
@@ -261,8 +261,8 @@ class OrderController extends BaseApiController
             ->where('id', $id)
             ->firstOrFail();
 
-        if (!in_array($order->order_status, ['pending', 'processing'])) {
-            return $this->errorResponse('This order cannot be cancelled as it is already ' . $order->order_status . '.', 422);
+        if (! in_array($order->order_status, ['pending', 'processing'])) {
+            return $this->errorResponse('This order cannot be cancelled as it is already '.$order->order_status.'.', 422);
         }
 
         return DB::transaction(function () use ($order, $request) {

@@ -31,11 +31,11 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 px-6 sm:px-8 py-6 sm:py-7">
         <!-- Image -->
-        <div class="aspect-square bg-[#F9F2F0] rounded-xl border border-[#F0E4E2] overflow-hidden flex items-center justify-center p-5">
+        <div class="aspect-square bg-[#FDF3F6] rounded-xl border border-[#E8CDD7] overflow-hidden flex items-center justify-center">
           <img
             :src="product.thumbnail || '/storage/def.png'"
             :alt="product.name"
-            class="max-h-full max-w-full object-contain"
+            class="w-full h-full object-cover"
           />
         </div>
 
@@ -125,6 +125,7 @@
 
 <script setup>
 import { ref } from 'vue';
+import { useRouter } from 'vue-router';
 import { ShoppingBag, X } from 'lucide-vue-next';
 import RatingStars from './RatingStars.vue';
 import { useCartStore } from '@/stores/cartStore';
@@ -138,6 +139,7 @@ const props = defineProps({
 
 const emit = defineEmits(['close']);
 
+const router = useRouter();
 const cartStore = useCartStore();
 const qty = ref(1);
 const adding = ref(false);
@@ -145,8 +147,11 @@ const adding = ref(false);
 const addToBag = async () => {
   if (!props.product) return;
   adding.value = true;
-  await cartStore.addToCart(props.product.id, null, qty.value);
+  const ok = await cartStore.addToCart(props.product.id, null, qty.value);
   adding.value = false;
   emit('close');
+  if (ok) {
+    router.push('/cart');
+  }
 };
 </script>
